@@ -10,20 +10,14 @@
 
 [分享资料](https://github.com/memorykiller/UPC-Study/issues/new?template=share.md) · [求资料或纠错](https://github.com/memorykiller/UPC-Study/issues/new?template=feedback.md) · [投稿指南](CONTRIBUTING.md) · [打包下载](https://github.com/memorykiller/UPC-Study/archive/refs/heads/main.zip)
 
-## 软件工程 · 专业基础
+## 资料分类
 
-| 课程 | 这份笔记讲什么 | 练习重点 |
-| --- | --- | --- |
-| [C 语言](courses/c/README.md) | 为什么 scanf 读到了换行符？ | 追踪输入和空白字符 |
-| [数据结构](courses/data-structures/README.md) | 二分查找碰到重复元素怎么办？ | 手推区间和边界测试 |
-| [数据库](courses/database/README.md) | 怎样统计选课数，保留没选课的同学？ | LEFT JOIN 与 COUNT |
+### [学校课程复习资料](学校课程复习资料/README.md)
 
-## 全校共享 · 公共基础课
+**[军事理论 · 期末速背](学校课程复习资料/军事理论/README.md)**　684 道题，可离线自测、收藏和回看错题。[下载刷题包 ZIP](https://github.com/memorykiller/UPC-Study/raw/refs/heads/main/%E5%AD%A6%E6%A0%A1%E8%AF%BE%E7%A8%8B%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E5%86%9B%E4%BA%8B%E7%90%86%E8%AE%BA/military-review.zip) · [使用说明](学校课程复习资料/军事理论/README.md)
 
-| 课程 | 这份笔记讲什么 | 适合什么时候看 |
-| --- | --- | --- |
-| [高等数学](courses/calculus/README.md) | 等价无穷小替换后，为什么答案变成了零？ | 学完极限和泰勒展开后 |
-| [线性代数](courses/linear-algebra/README.md) | 用消元法判断方程组有几个解 | 复习矩阵的秩时 |
+- **软件工程**　[C 语言](学校课程复习资料/C语言/README.md) · [数据结构](学校课程复习资料/数据结构/README.md) · [数据库](学校课程复习资料/数据库/README.md)
+- **公共基础课**　[高等数学](学校课程复习资料/高等数学/README.md) · [线性代数](学校课程复习资料/线性代数/README.md)
 
 ## 怎样分享资料
 
