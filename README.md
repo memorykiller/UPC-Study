@@ -16,7 +16,7 @@
 
 **[军事理论 · 期末速背](学校课程复习资料/军事理论/README.md)**　684 道题，可离线自测、收藏和回看错题。[下载刷题包 ZIP](https://github.com/memorykiller/UPC-Study/raw/refs/heads/main/%E5%AD%A6%E6%A0%A1%E8%AF%BE%E7%A8%8B%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E5%86%9B%E4%BA%8B%E7%90%86%E8%AE%BA/military-review.zip) · [使用说明](学校课程复习资料/军事理论/README.md)
 
-- **软件工程**　[C 语言](学校课程复习资料/C语言/README.md) · [数据结构](学校课程复习资料/数据结构/README.md) · [数据库](学校课程复习资料/数据库/README.md)
+- **软件工程**　[C++](学校课程复习资料/C++/README.md) · [计算机导论](学校课程复习资料/计算机导论/README.md) · [数据结构](学校课程复习资料/数据结构/README.md) · [数据库](学校课程复习资料/数据库/README.md)
 - **公共基础课**　[高等数学](学校课程复习资料/高等数学/README.md) · [线性代数](学校课程复习资料/线性代数/README.md)
 
 ## 怎样分享资料
