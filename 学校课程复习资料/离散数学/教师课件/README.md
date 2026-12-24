@@ -1,0 +1,14 @@
+[返回离散数学](../README.md)
+
+# 离散数学 · 教师课件
+
+- [CH1-集合论.pdf](CH1-集合论.pdf) · [下载](https://github.com/memorykiller/UPC-Study/raw/refs/heads/main/%E5%AD%A6%E6%A0%A1%E8%AF%BE%E7%A8%8B%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E7%A6%BB%E6%95%A3%E6%95%B0%E5%AD%A6/%E6%95%99%E5%B8%88%E8%AF%BE%E4%BB%B6/CH1-%E9%9B%86%E5%90%88%E8%AE%BA.pdf)
+- [CH2-命题逻辑.pdf](CH2-命题逻辑.pdf) · [下载](https://github.com/memorykiller/UPC-Study/raw/refs/heads/main/%E5%AD%A6%E6%A0%A1%E8%AF%BE%E7%A8%8B%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E7%A6%BB%E6%95%A3%E6%95%B0%E5%AD%A6/%E6%95%99%E5%B8%88%E8%AF%BE%E4%BB%B6/CH2-%E5%91%BD%E9%A2%98%E9%80%BB%E8%BE%91.pdf)
+- [CH3-谓词逻辑.pptx](CH3-谓词逻辑.pptx) · [下载](https://github.com/memorykiller/UPC-Study/raw/refs/heads/main/%E5%AD%A6%E6%A0%A1%E8%AF%BE%E7%A8%8B%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E7%A6%BB%E6%95%A3%E6%95%B0%E5%AD%A6/%E6%95%99%E5%B8%88%E8%AF%BE%E4%BB%B6/CH3-%E8%B0%93%E8%AF%8D%E9%80%BB%E8%BE%91.pptx)
+- [CH4-二元关系.pptx](CH4-二元关系.pptx) · [下载](https://github.com/memorykiller/UPC-Study/raw/refs/heads/main/%E5%AD%A6%E6%A0%A1%E8%AF%BE%E7%A8%8B%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E7%A6%BB%E6%95%A3%E6%95%B0%E5%AD%A6/%E6%95%99%E5%B8%88%E8%AF%BE%E4%BB%B6/CH4-%E4%BA%8C%E5%85%83%E5%85%B3%E7%B3%BB.pptx)
+- [CH5-特殊关系.pptx](CH5-特殊关系.pptx) · [下载](https://github.com/memorykiller/UPC-Study/raw/refs/heads/main/%E5%AD%A6%E6%A0%A1%E8%AF%BE%E7%A8%8B%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E7%A6%BB%E6%95%A3%E6%95%B0%E5%AD%A6/%E6%95%99%E5%B8%88%E8%AF%BE%E4%BB%B6/CH5-%E7%89%B9%E6%AE%8A%E5%85%B3%E7%B3%BB.pptx)
+- [CH6-图.pptx](CH6-图.pptx) · [下载](https://github.com/memorykiller/UPC-Study/raw/refs/heads/main/%E5%AD%A6%E6%A0%A1%E8%AF%BE%E7%A8%8B%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E7%A6%BB%E6%95%A3%E6%95%B0%E5%AD%A6/%E6%95%99%E5%B8%88%E8%AF%BE%E4%BB%B6/CH6-%E5%9B%BE.pptx)
+- [CH7-特殊图.pptx](CH7-特殊图.pptx) · [下载](https://github.com/memorykiller/UPC-Study/raw/refs/heads/main/%E5%AD%A6%E6%A0%A1%E8%AF%BE%E7%A8%8B%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E7%A6%BB%E6%95%A3%E6%95%B0%E5%AD%A6/%E6%95%99%E5%B8%88%E8%AF%BE%E4%BB%B6/CH7-%E7%89%B9%E6%AE%8A%E5%9B%BE.pptx)
+- [CH8-代数系统.pptx](CH8-代数系统.pptx) · [下载](https://github.com/memorykiller/UPC-Study/raw/refs/heads/main/%E5%AD%A6%E6%A0%A1%E8%AF%BE%E7%A8%8B%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E7%A6%BB%E6%95%A3%E6%95%B0%E5%AD%A6/%E6%95%99%E5%B8%88%E8%AF%BE%E4%BB%B6/CH8-%E4%BB%A3%E6%95%B0%E7%B3%BB%E7%BB%9F.pptx)
+- [CH9-群-上课.pptx](CH9-群-上课.pptx) · [下载](https://github.com/memorykiller/UPC-Study/raw/refs/heads/main/%E5%AD%A6%E6%A0%A1%E8%AF%BE%E7%A8%8B%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E7%A6%BB%E6%95%A3%E6%95%B0%E5%AD%A6/%E6%95%99%E5%B8%88%E8%AF%BE%E4%BB%B6/CH9-%E7%BE%A4-%E4%B8%8A%E8%AF%BE.pptx)
+- [复习.pptx](复习.pptx) · [下载](https://github.com/memorykiller/UPC-Study/raw/refs/heads/main/%E5%AD%A6%E6%A0%A1%E8%AF%BE%E7%A8%8B%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E7%A6%BB%E6%95%A3%E6%95%B0%E5%AD%A6/%E6%95%99%E5%B8%88%E8%AF%BE%E4%BB%B6/%E5%A4%8D%E4%B9%A0.pptx)

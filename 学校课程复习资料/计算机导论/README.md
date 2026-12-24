@@ -1,4 +1,4 @@
-[课程目录](../README.md) · [仓库首页](../../README.md)
+[课程目录](../README.md) · [仓库首页](../../README.md) · [教师课件](教师课件/README.md)
 
 # 计算机导论｜期末复习
 
@@ -12,10 +12,10 @@ Word 整理了课堂强调的复习重点和题目，**不附答案**，适合�
 
 | 课件 | 简答题 | 推荐回看位置 | 下载 |
 | --- | --- | --- | --- |
-| [1 · 计算基础](第1部分：计算基础.pdf) | 1–5 | 第 41 页起看图灵机，第 81 页起看计算机发展 | [PDF · 151 页](https://github.com/memorykiller/UPC-Study/raw/refs/heads/main/%E5%AD%A6%E6%A0%A1%E8%AF%BE%E7%A8%8B%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%AF%BC%E8%AE%BA/%E7%AC%AC1%E9%83%A8%E5%88%86%EF%BC%9A%E8%AE%A1%E7%AE%97%E5%9F%BA%E7%A1%80.pdf) |
-| [2 · 硬件基础](第2部分：硬件基础.pdf) | 6–16 | 第 21 页看体系结构，第 61 页看存储层次，第 91–131 页练数据表示 | [PDF · 189 页](https://github.com/memorykiller/UPC-Study/raw/refs/heads/main/%E5%AD%A6%E6%A0%A1%E8%AF%BE%E7%A8%8B%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%AF%BC%E8%AE%BA/%E7%AC%AC2%E9%83%A8%E5%88%86%EF%BC%9A%E7%A1%AC%E4%BB%B6%E5%9F%BA%E7%A1%80.pdf) |
-| [3 · 软件基础](第3部分：软件基础.pdf) | 17–22 | 第 21 页看操作系统，第 61–91 页看语言处理与数据库，第 121 页起看软件工程 | [PDF · 165 页](https://github.com/memorykiller/UPC-Study/raw/refs/heads/main/%E5%AD%A6%E6%A0%A1%E8%AF%BE%E7%A8%8B%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%AF%BC%E8%AE%BA/%E7%AC%AC3%E9%83%A8%E5%88%86%EF%BC%9A%E8%BD%AF%E4%BB%B6%E5%9F%BA%E7%A1%80.pdf) |
-| [4 · 网络基础](第4部分：网络基础.pdf) | 23–27 | 第 21–31 页看协议和分层，第 71–110 页查互联网服务与电子邮件 | [PDF · 111 页](https://github.com/memorykiller/UPC-Study/raw/refs/heads/main/%E5%AD%A6%E6%A0%A1%E8%AF%BE%E7%A8%8B%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%AF%BC%E8%AE%BA/%E7%AC%AC4%E9%83%A8%E5%88%86%EF%BC%9A%E7%BD%91%E7%BB%9C%E5%9F%BA%E7%A1%80.pdf) |
+| [1 · 计算基础](教师课件/第1部分：计算基础.pdf) | 1–5 | 第 41 页起看图灵机，第 81 页起看计算机发展 | [PDF · 151 页](https://github.com/memorykiller/UPC-Study/raw/refs/heads/main/%E5%AD%A6%E6%A0%A1%E8%AF%BE%E7%A8%8B%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%AF%BC%E8%AE%BA/%E6%95%99%E5%B8%88%E8%AF%BE%E4%BB%B6/%E7%AC%AC1%E9%83%A8%E5%88%86%EF%BC%9A%E8%AE%A1%E7%AE%97%E5%9F%BA%E7%A1%80.pdf) |
+| [2 · 硬件基础](教师课件/第2部分：硬件基础.pdf) | 6–16 | 第 21 页看体系结构，第 61 页看存储层次，第 91–131 页练数据表示 | [PDF · 189 页](https://github.com/memorykiller/UPC-Study/raw/refs/heads/main/%E5%AD%A6%E6%A0%A1%E8%AF%BE%E7%A8%8B%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%AF%BC%E8%AE%BA/%E6%95%99%E5%B8%88%E8%AF%BE%E4%BB%B6/%E7%AC%AC2%E9%83%A8%E5%88%86%EF%BC%9A%E7%A1%AC%E4%BB%B6%E5%9F%BA%E7%A1%80.pdf) |
+| [3 · 软件基础](教师课件/第3部分：软件基础.pdf) | 17–22 | 第 21 页看操作系统，第 61–91 页看语言处理与数据库，第 121 页起看软件工程 | [PDF · 165 页](https://github.com/memorykiller/UPC-Study/raw/refs/heads/main/%E5%AD%A6%E6%A0%A1%E8%AF%BE%E7%A8%8B%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%AF%BC%E8%AE%BA/%E6%95%99%E5%B8%88%E8%AF%BE%E4%BB%B6/%E7%AC%AC3%E9%83%A8%E5%88%86%EF%BC%9A%E8%BD%AF%E4%BB%B6%E5%9F%BA%E7%A1%80.pdf) |
+| [4 · 网络基础](教师课件/第4部分：网络基础.pdf) | 23–27 | 第 21–31 页看协议和分层，第 71–110 页查互联网服务与电子邮件 | [PDF · 111 页](https://github.com/memorykiller/UPC-Study/raw/refs/heads/main/%E5%AD%A6%E6%A0%A1%E8%AF%BE%E7%A8%8B%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%AF%BC%E8%AE%BA/%E6%95%99%E5%B8%88%E8%AF%BE%E4%BB%B6/%E7%AC%AC4%E9%83%A8%E5%88%86%EF%BC%9A%E7%BD%91%E7%BB%9C%E5%9F%BA%E7%A1%80.pdf) |
 
 ## 复习时容易漏掉的三点
 

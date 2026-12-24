@@ -1,4 +1,4 @@
-[课程目录](../README.md) · [仓库首页](../../README.md)
+[课程目录](../README.md) · [仓库首页](../../README.md) · [教师课件](教师课件/README.md)
 
 # C++ · 为什么 getline 读到的是空行？
 
