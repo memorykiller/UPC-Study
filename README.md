@@ -19,7 +19,7 @@
 | 专区 | 可以做什么 |
 | --- | --- |
 | [软件工程学习指南](软件工程学习指南/README.md) | Dev-C++、VS Code、Code::Blocks 上机教程和练习包 |
-| [学科竞赛](学科竞赛/README.md) | [2027 年学院核心竞赛明细表](https://docs.qq.com/sheet/DYktueUFnY3dpcURC) · 30 分钟算法挑战 |
+| [学科竞赛](学科竞赛/README.md) | [2027 年学院核心竞赛明细表](https://docs.qq.com/sheet/DYktueUFnY3dpcURC) · 12 项赛事与组队要求 |
 | [实用工具箱](实用工具箱/README.md) | 搜课件、存 PDF、检查投稿文件 |
 | [石大校园指南](石大校园指南/README.md) | [2026 级本科培养方案](石大校园指南/本科培养方案/README.md) · 绩点、综测与奖学金 |
 
