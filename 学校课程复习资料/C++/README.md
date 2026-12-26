@@ -1,6 +1,14 @@
 [课程目录](../README.md) · [仓库首页](../../README.md) · [教师课件](教师课件/README.md)
 
-# C++ · 为什么 getline 读到的是空行？
+# C++
+
+## [期末机考复习](期末复习/README.md)
+
+从基础输入输出到结构体与类，按 10 类机考题型整理。每道例题配有完整程序、样例推演和边界测试。
+
+[下载 PDF](https://github.com/memorykiller/UPC-Study/raw/refs/heads/main/%E5%AD%A6%E6%A0%A1%E8%AF%BE%E7%A8%8B%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/C%2B%2B/%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0/CPP-Review.pdf) · [下载离线网页](https://github.com/memorykiller/UPC-Study/raw/refs/heads/main/%E5%AD%A6%E6%A0%A1%E8%AF%BE%E7%A8%8B%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/C%2B%2B/%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0/CPP-Review.html) · [下载源码包](https://github.com/memorykiller/UPC-Study/raw/refs/heads/main/%E5%AD%A6%E6%A0%A1%E8%AF%BE%E7%A8%8B%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/C%2B%2B/%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0/CPP-Examples.zip)
+
+## 为什么 getline 读到的是空行？
 
 假设第一行输入数字 3，第二行输入 `Hello World`。用 `std::cin >> n` 读完数字后，第一行的换行符还在输入流里。紧接着调用 `std::getline` 就会读到这个换行符，返回空字符串。
 

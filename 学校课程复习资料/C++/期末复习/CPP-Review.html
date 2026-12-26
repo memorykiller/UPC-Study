@@ -1,0 +1,571 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>C++ 期末机考 · 初学者讲义</title><style>*{box-sizing:border-box}body{margin:0;background:#edf2f5;color:#162f46;font:16px/1.65 "Microsoft YaHei",sans-serif}article{background:white;max-width:820px;margin:22px auto;padding:40px;scroll-margin-top:65px}header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}header,footer{color:#08766e;font-size:13px;font-weight:bold;border-bottom:2px solid;padding-bottom:8px}footer{border:0;border-top:1px solid #9ab9bc;padding-top:8px;margin-top:23px}.hero{font-size:36px;line-height:1.35;font-weight:bold;color:#08766e}h1{font-size:27px;margin:14px 0}h3,summary{color:#096963;font-size:16px;font-weight:bold;margin:14px 0 4px}summary{cursor:pointer}p{margin:5px 0 9px;overflow-wrap:anywhere}pre{font:15px/1.36 Consolas,monospace;background:#132e46;color:#f5fafc;padding:15px;margin:5px 0;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:5px}.io{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13px}.io pre{color:#193b53;background:#e8f2f1;padding:8px 14px}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:7px;border-bottom:1px solid #d7e3e8}tr:nth-child(odd){background:#eef5f6}td:first-child{font-weight:bold}nav{position:sticky;top:0;padding:10px;background:#15324a;z-index:2;justify-content:center}select,button{padding:8px;border-radius:4px;border:none;background:#e1f4f1;color:#15324a;cursor:pointer}select{max-width:54%}.copy{float:right;margin:8px} @media(max-width:650px){article{padding:15px}pre,td{font-size:13px}nav{gap:3px}button{padding:6px}.hero{font-size:26px}}
+@page{size:A4;margin:14mm 16mm} @media print{#p36 pre{line-height:1.13;font-size:9.5pt}#p36 p{line-height:1.4}body{background:white;font-size:11pt;line-height:1.53;-webkit-print-color-adjust:exact}nav,button{display:none}article{margin:0;padding:0;break-before:page;position:relative;height:267mm}article:first-of-type{break-before:auto}footer{position:absolute;bottom:0;width:100%}pre{font-size:10pt;line-height:1.23;padding:10px;color:#122c41;background:#eff3f7;border-left:3px solid #35769b}h1{font-size:19pt;margin:9px 0}h3,summary{font-size:11pt;margin:8px 0 3px}td{font-size:10.4pt;padding:6px}summary{list-style:none}.io pre{padding:5px 10px;border:none}.io{font-size:12px}}</style><body><nav><select aria-label="目录" onchange="location.hash=this.value"><option value="p0">01　先学会读题，再打开编辑器</option><option value="p1">02　把第一段程序敲出来</option><option value="p2">03　变量、运算和输出格式</option><option value="p3">04　分支选路，循环重复</option><option value="p4">05　输入方式决定程序的外壳</option><option value="p5">06　多组 A + B</option><option value="p6">07　平均分为什么少了小数</option><option value="p7">08　火车运行了多久</option><option value="p8">09　拆开再拼成新数</option><option value="p9">10　投票达到 75% 了吗</option><option value="p10">11　世纪年怎么判闰年</option><option value="p11">12　水仙花数</option><option value="p12">13　一直读到负数</option><option value="p13">14　阶乘从几开始乘</option><option value="p14">15　斐波那契的两个口袋</option><option value="p15">16　不用 sqrt 求平方根</option><option value="p16">17　列出区间内的素数</option><option value="p17">18　按坐标画空心梯形</option><option value="p18">19　从一格到一排，再到一张表</option><option value="p19">20　一次扫描找最大值和位置</option><option value="p20">21　查找后插入一个数</option><option value="p21">22　删除所有指定值</option><option value="p22">23　选择排序</option><option value="p23">24　用下标统计树种</option><option value="p24">25　矩阵转置</option><option value="p25">26　两条对角线求和</option><option value="p26">27　两种字符串放在一起看</option><option value="p27">28　大小写互换并统计数字</option><option value="p28">29　判断回文</option><option value="p29">30　遇到 stop 才停止</option><option value="p30">31　读完组数再读整行</option><option value="p31">32　函数和指针，先看谁会变</option><option value="p32">33　从调用倒推函数</option><option value="p33">34　最大公约数</option><option value="p34">35　指针怎样带回两个结果</option><option value="p35">36　结构体找最高分</option><option value="p36">37　联赛排名的三层条件</option><option value="p37">38　真正写一个类</option><option value="p38">39　十题计时练习</option><option value="p39">40　交卷后按错因回看</option></select><button onclick="fold(false)">收起解析</button><button onclick="fold(true)">展开解析</button></nav><article id="p0"><header><span>UPC　/　STUDY</span>UPC STUDY   /   C++17</header><section><h1>先学会读题，再打开编辑器</h1><div class="hero">C++ 期末机考<br>从第一行到独立做题</div><p>中国石油大学（华东） · 软件 2605 班学习资料　/　审阅稿 01</p><h3>120 分钟 · 10 道题 · 30 个可运行示例</h3><p>依据《附 C++期末复习》13 页提纲编排。每个例题都能单独运行。没有完整题面的题目只重现考点，输入限制、输出格式和练习规则以本讲义题干为准。</p><table><tr><td>第 1 题</td><td>顺序与输入输出</td><td>例 01 / 02 / 03 / 04</td></tr><tr><td>第 2 题</td><td>选择与边界</td><td>例 05 / 06 / 07</td></tr><tr><td>第 3 题</td><td>一重循环</td><td>例 08 / 09 / 10 / 11</td></tr><tr><td>第 4 题</td><td>多重循环</td><td>例 12 / 13</td></tr><tr><td>第 5 题</td><td>一维数组</td><td>例 14 / 15 / 16 / 17 / 18</td></tr><tr><td>第 6 题</td><td>二维数组</td><td>例 19 / 20</td></tr><tr><td>第 7 题</td><td>字符串一 · 字符处理</td><td>例 21 / 22</td></tr><tr><td>第 8 题</td><td>字符串二 · 输入停止</td><td>例 23 / 24</td></tr><tr><td>第 9 题</td><td>函数、数组与指针</td><td>例 25 / 26 / 27</td></tr><tr><td>第 10 题</td><td>结构体与类</td><td>例 28 / 29 / 30</td></tr></table><h3>怎么用这一稿</h3><p>第一次学先读后面四页，再每类做一道。第二遍遮住答案，手写思路和程序。第三遍只重做无法独立通过第二组测试的题。网页可点击目录跳转，打印版每例单独一页。</p></section><footer><span>程序设计　·　C++ 期末机考　 /　 复习初稿</span>01　/　40</footer></article><article id="p1"><header><span>UPC　/　STUDY</span>入门准备</header><section><h1>把第一段程序敲出来</h1><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int T;
+    cin &gt;&gt; T;
+    for (int i = 0; i &lt; T; ++i) {
+        int a, b;
+        cin &gt;&gt; a &gt;&gt; b;
+        cout &lt;&lt; a + b &lt;&lt; '\n';
+    }
+    return 0;
+}</pre><h3>从哪里开始运行</h3><p>把这段代码保存在 main.cpp。用支持 C++17 的编译器新建控制台程序，每次只放一份示例，编译并运行。依次输入 2、回车、3 4、回车、5 6、回车。应看到 7 和 11 各占一行。</p><table><tr><td>写法</td><td>读成一句话</td></tr><tr><td> #include &lt;iostream&gt;</td><td>引入输入输出工具。井号这行末尾不加分号。</td></tr><tr><td>using namespace std;</td><td>本书用它省略 std:: 前缀，例如 std::cin 写成 cin。</td></tr><tr><td>int main() { … }</td><td>主函数是程序入口。花括号框住一起执行的语句。</td></tr><tr><td>int T;  cin &gt;&gt; T;</td><td>先给整数留位置并取名 T，再把键盘读来的数放进去。</td></tr><tr><td>cout &lt;&lt; a+b &lt;&lt; \n</td><td>把和送到输出流再换行。实际换行符要像代码那样加单引号。</td></tr><tr><td>return 0;</td><td>正常结束程序。返回的 0 不会打印到屏幕上。</td></tr></table><h3>先分清程序和样例</h3><p>只把代码放进编辑器。样例输入是在程序运行后粘贴到控制台的。不要让程序打印“请输入”，也不要把样例中的数字直接写死。</p></section><footer><span>程序设计　·　C++ 期末机考　 /　 复习初稿</span>02　/　40</footer></article><article id="p2"><header><span>UPC　/　STUDY</span>入门准备</header><section><h1>变量、运算和输出格式</h1><table><tr><td>类型</td><td>适合装什么</td><td>例子</td></tr><tr><td>int</td><td>整数、次数、下标</td><td>int n = 7;</td></tr><tr><td>float</td><td>单精度小数，约 6–7 位有效数字</td><td>float x = 0.5f;</td></tr><tr><td>double</td><td>小数运算，约 15–16 位有效数字</td><td>double price = 2.25;</td></tr><tr><td>char</td><td>单个字符，单引号</td><td>char c = '7';</td></tr><tr><td>string</td><td>一串字符，双引号</td><td>string s = "007";</td></tr></table><h3>先算右边，再改左边</h3><p>int x=5; 表示起初是 5。x=x+2; 先用旧值算出 7，再覆盖 x。x+=2; 是同样的更新。单独使用 ++x; 就是加 1，--x; 就是减 1。未初始化的局部整数不能当成零使用。</p><pre>int a=7, b=2;
+cout &lt;&lt; a/b;           // 3
+cout &lt;&lt; a%b;           // 1
+cout &lt;&lt; 1.0*a/b;       // 3.5
+cout &lt;&lt; (a+b)*2;       // 18</pre><h3>为什么要在运算前改类型</h3><p>double q = 7/2; 会得到 3。若 a 和 b 各为 50000，常见 32 位 int 计算 a*b 已溢出。用 1LL*a*b 从第一步就按长整数计算。除数和取余的右操作数都不能为零。</p><h3>保留小数与比较误差</h3><p>要打印两位小数，用 fixed &lt;&lt; setprecision(2)。若题目允许绝对误差小于 0.00001，可用 fabs(x-y)&lt;0.00001。不要给所有比较随手加误差，能精确用整数算的比例优先交叉相乘。</p><h3>提纲范围</h3><p>第 4 页列出四种基础类型。为处理字符串和防止溢出，本书补充 string、long long，另用 bool 表示真假。它们是实现工具。</p></section><footer><span>程序设计　·　C++ 期末机考　 /　 复习初稿</span>03　/　40</footer></article><article id="p3"><header><span>UPC　/　STUDY</span>入门准备</header><section><h1>分支选路，循环重复</h1><h3>先把自然语言翻成条件</h3><p>x 等于 5 写 x==5；不等于写 x!=5。闭区间 [0,100] 写 x&gt;=0 &amp;&amp; x&lt;=100。区间外写 x&lt;0 || x&gt;100。! 表示取反。&amp;&amp; 左边为假时不再计算右边，所以可以先检查除数。</p><pre>if (b != 0 &amp;&amp; a % b == 0) {
+    cout &lt;&lt; "YES";
+} else {
+    cout &lt;&lt; "NO";
+}</pre><h3>几件事能否同时发生</h3><p>独立的两个 if 可以都执行。if / else if / else 只走第一条成立的路。条件 ? A : B 是一个表达式，条件成立取 A，否则取 B。例如 x&gt;0 ? x : -x。</p><pre>int sum=0;
+for (int i=1; i&lt;=3; ++i) {
+    sum += i;
+}</pre><table><tr><td>先判断</td><td>进循环前</td><td>做完加法</td><td>更新 i</td></tr><tr><td>1 &lt;= 3 成立</td><td>sum = 0</td><td>sum = 1</td><td>2</td></tr><tr><td>2 &lt;= 3 成立</td><td>sum = 1</td><td>sum = 3</td><td>3</td></tr><tr><td>3 &lt;= 3 成立</td><td>sum = 3</td><td>sum = 6</td><td>4</td></tr><tr><td>4 &lt;= 3 不成立</td><td>退出</td><td>sum 保持 6</td><td>不再更新</td></tr></table><h3>选 for 还是 while</h3><p>知道次数优先 for。读到某个标记、误差达标才停，可用 while，每轮都要让条件有机会改变。break 退出最内层循环，continue 跳过本轮剩余语句，for 还会执行更新。</p></section><footer><span>程序设计　·　C++ 期末机考　 /　 复习初稿</span>04　/　40</footer></article><article id="p4"><header><span>UPC　/　STUDY</span>入门准备</header><section><h1>输入方式决定程序的外壳</h1><table><tr><td>看到的题面</td><td>建议写法</td></tr><tr><td>只有一组 a 和 b</td><td>cin &gt;&gt; a &gt;&gt; b;</td></tr><tr><td>第一行 T，接下来 T 组</td><td>先读 T，再循环 T 次。每组的和、次数等重新清零。</td></tr><tr><td>若干组，每组两个数，到文件末尾</td><td>while (cin &gt;&gt; a &gt;&gt; b) { … }</td></tr><tr><td>每次读一个数，负数表示结束</td><td>while (cin &gt;&gt; x &amp;&amp; x &gt;= 0) { … }</td></tr><tr><td>读取单词，空白是分隔符</td><td>cin &gt;&gt; word;</td></tr><tr><td>一整行，空格也算数据</td><td>getline(cin, line);</td></tr><tr><td>输入为 12:30 或 12,30</td><td>定义 char sep; 再 cin &gt;&gt; a &gt;&gt; sep &gt;&gt; b;</td></tr></table><h3>同一个输入，三种读法</h3><p>假设第一行是 2，后两行分别是 4 5 和 6 7。按 T 组读得到 (4,5)、(6,7)。若直接成对读，第一对会变成 (2,4)。若按行读，第一次拿到的只是字符串 "2"。</p><h3>C 风格输入也要能看懂</h3><p>老师第 9 页举了 scanf 的例子。读 int 用 scanf("%d",&amp;n)，读 double 用 "%lf"，读 float 用 "%f"，跳过空白再读字符可用 " %c"。scanf 成功返回读到的项数，读一个词要判断 ==1，不能把文件结束时的 EOF 当成成功。</p><h3>头文件按功能找</h3><p>iostream 管 cin/cout；iomanip 管 setw、setprecision；cmath 管 fabs；string 管 string、getline；cstring 管 strlen、strcmp；algorithm 管 sort；limits 用于跳过一行时取最大长度。</p><h3>代码里的括号</h3><p>圆括号装条件、参数或决定运算顺序；方括号访问数组元素；花括号组成语句块。每输入一个左括号就补好右括号，再往中间写。</p></section><footer><span>程序设计　·　C++ 期末机考　 /　 复习初稿</span>05　/　40</footer></article><article id="p5"><header><span>UPC　/　STUDY</span>例 01　/　顺序与输入输出</header><section><h1>多组 A + B</h1><p class="task">第一行 T（0 到 1000），随后每组两个整数，各在 −1000 到 1000 之间。每组输出一行和。</p><div class="io"><div><b>输入</b><pre>3
+1 2
+100 100
+-4 4</pre></div><div><b>输出</b><pre>3
+200
+0</pre></div></div><details open><summary>思路与完整程序</summary><p>先拿走组数，再把“一组要做什么”写进大括号。cin 像沿着纸带向右走，读过的数字不会再读一次。空格和换行都可分隔数字。</p><button class="copy">复制代码</button><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int T;
+    cin &gt;&gt; T;
+    for (int i = 0; i &lt; T; ++i) {
+        int a, b;
+        cin &gt;&gt; a &gt;&gt; b;
+        cout &lt;&lt; a + b &lt;&lt; '\n';
+    }
+    return 0;
+}</pre><h3>跟着样例走</h3><p>先读到 3。i 依次为 0、1、2，分别取走两项。i 变成 3 时条件为假，所以不会读第四组。</p><h3>容易错在哪里</h3><p>T 为 0 时连空行都不要输出。若题面没有 T，千万别把第一个操作数当组数。</p></details><details open><summary>再测一次</summary><div class="io"><div><b>输入</b><pre>0</pre></div><div><b>输出</b><pre>（无可见字符）</pre></div></div></details></section><footer><span>程序设计　·　C++ 期末机考　 /　 复习初稿</span>06　/　40</footer></article><article id="p6"><header><span>UPC　/　STUDY</span>例 02　/　顺序与输入输出</header><section><h1>平均分为什么少了小数</h1><p class="task">读两个 0 到 100 的整数，输出平均分，保留两位小数。</p><div class="io"><div><b>输入</b><pre>80 81</pre></div><div><b>输出</b><pre>80.50</pre></div></div><details open><summary>思路与完整程序</summary><p>先判断结果是否可能有小数。除号两边都是 int 时先做整数除法，算完再放入 double 已经太迟。用 2.0 让除法从一开始就带小数。</p><button class="copy">复制代码</button><pre>#include &lt;iostream&gt;
+#include &lt;iomanip&gt;
+using namespace std;
+
+int main() {
+    int a, b;
+    cin &gt;&gt; a &gt;&gt; b;
+    double avg = (a + b) / 2.0;
+    cout &lt;&lt; fixed &lt;&lt; setprecision(2)
+         &lt;&lt; avg &lt;&lt; '\n';
+    return 0;
+}</pre><h3>跟着样例走</h3><p>161 / 2 得 80，161 / 2.0 才得 80.5。fixed 选择固定小数形式，setprecision(2) 在此模式下规定两位小数。</p><h3>容易错在哪里</h3><p>输出 80.50 和改变变量的实际值是两回事。百分数 2.25% 要换成 0.0225 再乘。</p></details><details open><summary>再测一次</summary><div class="io"><div><b>输入</b><pre>0 0</pre></div><div><b>输出</b><pre>0.00</pre></div></div></details></section><footer><span>程序设计　·　C++ 期末机考　 /　 复习初稿</span>07　/　40</footer></article><article id="p7"><header><span>UPC　/　STUDY</span>例 03　/　顺序与输入输出</header><section><h1>火车运行了多久</h1><p class="task">4.10 同类题。输入两个 24 小制时刻 H:M，以空格分隔。若结束更早视为次日，同一时刻算零。输出小时数和剩余分钟数。</p><div class="io"><div><b>输入</b><pre>23:50 01:10</pre></div><div><b>输出</b><pre>1 20</pre></div></div><details open><summary>思路与完整程序</summary><p>直接拿 10:05 减 9:50 会遇到借位。统一化成从零点开始的分钟数，做完减法再拆回小时和分钟。</p><button class="copy">复制代码</button><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int h1, m1, h2, m2;
+    char colon;
+    cin &gt;&gt; h1 &gt;&gt; colon &gt;&gt; m1;
+    cin &gt;&gt; h2 &gt;&gt; colon &gt;&gt; m2;
+    int d = h2 * 60 + m2 - (h1 * 60 + m1);
+    if (d &lt; 0) d += 24 * 60;
+    cout &lt;&lt; d / 60 &lt;&lt; ' ' &lt;&lt; d % 60 &lt;&lt; '\n';
+    return 0;
+}</pre><h3>跟着样例走</h3><p>出发是 1430 分，到达是 70 分。相差 −1360 分，加一天 1440 分后得 80。80 除 60 商 1 余 20。</p><h3>容易错在哪里</h3><p>冒号也是输入的一部分。若给的是 2350 这样的整数，小时用 t/100，分钟用 t%100。</p></details><details open><summary>再测一次</summary><div class="io"><div><b>输入</b><pre>09:50 10:05</pre></div><div><b>输出</b><pre>0 15</pre></div></div></details></section><footer><span>程序设计　·　C++ 期末机考　 /　 复习初稿</span>08　/　40</footer></article><article id="p8"><header><span>UPC　/　STUDY</span>例 04　/　顺序与输入输出</header><section><h1>拆开再拼成新数</h1><p class="task">输入三位正整数，把个位移到最前面，其他两位保持原先顺序。按整数输出。</p><div class="io"><div><b>输入</b><pre>527</pre></div><div><b>输出</b><pre>752</pre></div></div><details open><summary>思路与完整程序</summary><p>十进制每向左一位就乘 10。末位移到百位需要乘 100，而原来的前两位恰好是整数除以 10 的结果。</p><button class="copy">复制代码</button><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    int last = n % 10;
+    int rest = n / 10;
+    cout &lt;&lt; last * 100 + rest &lt;&lt; '\n';
+    return 0;
+}</pre><h3>跟着样例走</h3><p>527 除 10 商 52 余 7。7 × 100 + 52 = 752。取中间一位可写 n / 10 % 10。</p><h3>容易错在哪里</h3><p>120 的答案是整数 12。若指定三位显示，要用 setfill('0') 和 setw(3) 输出 012。</p></details><details open><summary>再测一次</summary><div class="io"><div><b>输入</b><pre>120</pre></div><div><b>输出</b><pre>12</pre></div></div></details></section><footer><span>程序设计　·　C++ 期末机考　 /　 复习初稿</span>09　/　40</footer></article><article id="p9"><header><span>UPC　/　STUDY</span>例 05　/　选择与边界</header><section><h1>投票达到 75% 了吗</h1><p class="task">3394 思路改编。三种树依次输入非负票数，每项不超过一百万。达到总票数 75% 输出编号 1、2 或 3。无人达标或总票数为零输出 0。</p><div class="io"><div><b>输入</b><pre>23 200 30</pre></div><div><b>输出</b><pre>2</pre></div></div><details open><summary>思路与完整程序</summary><p>总票数为正时，a / 总数 ≥ 3/4 等价于 4a ≥ 3 × 总数。交叉相乘避免了整除，也无需猜测浮点误差。</p><button class="copy">复制代码</button><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a, b, c;
+    cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;
+    int s = a + b + c;
+    int ans = 0;
+    if (s &gt; 0) {
+        if (4*a &gt;= 3*s) ans = 1;
+        else if (4*b &gt;= 3*s) ans = 2;
+        else if (4*c &gt;= 3*s) ans = 3;
+    }
+    cout &lt;&lt; ans &lt;&lt; '\n';
+    return 0;
+}</pre><h3>跟着样例走</h3><p>总数 253，门槛乘 4 后是 759。第二种的 800 达标。老师原例输出 Ginkgo，这里用编号练习判断。</p><h3>容易错在哪里</h3><p>提纲第 7 页的 0.95 与文字 75% 不符，按 0.75 理解。3 1 0 正好达标；0 0 0 必须先排除。</p></details><details open><summary>再测一次</summary><div class="io"><div><b>输入</b><pre>3 1 0</pre></div><div><b>输出</b><pre>1</pre></div></div></details></section><footer><span>程序设计　·　C++ 期末机考　 /　 复习初稿</span>10　/　40</footer></article><article id="p10"><header><span>UPC　/　STUDY</span>例 06　/　选择与边界</header><section><h1>世纪年怎么判闰年</h1><p class="task">输入公元年份 1 到 9999，闰年输出 YES，否则输出 NO。</p><div class="io"><div><b>输入</b><pre>1900</pre></div><div><b>输出</b><pre>NO</pre></div></div><details open><summary>思路与完整程序</summary><p>两条路都能成为闰年。第一条是能被 400 整除，第二条是能被 4 整除但不能被 100 整除。把“并且”译成 &amp;&amp;，“或者”译成 ||。</p><button class="copy">复制代码</button><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int y;
+    cin &gt;&gt; y;
+    if (y % 400 == 0 ||
+        (y % 4 == 0 &amp;&amp; y % 100 != 0)) {
+        cout &lt;&lt; "YES\n";
+    } else {
+        cout &lt;&lt; "NO\n";
+    }
+    return 0;
+}</pre><h3>跟着样例走</h3><p>1900 除 400 有余数，第一条失败。虽然是 4 的倍数，它也是 100 的倍数，第二条同样失败。</p><h3>容易错在哪里</h3><p>至少测四条路：2000 是，1900 否，2024 是，2023 否。不要把 == 写成赋值的 =。</p></details><details open><summary>再测一次</summary><div class="io"><div><b>输入</b><pre>2000</pre></div><div><b>输出</b><pre>YES</pre></div></div></details></section><footer><span>程序设计　·　C++ 期末机考　 /　 复习初稿</span>11　/　40</footer></article><article id="p11"><header><span>UPC　/　STUDY</span>例 07　/　选择与边界</header><section><h1>水仙花数</h1><p class="task">6.12。输入一个三位正整数，判断三个数位的立方和是否等于原数，输出 YES 或 NO。</p><div class="io"><div><b>输入</b><pre>153</pre></div><div><b>输出</b><pre>YES</pre></div></div><details open><summary>思路与完整程序</summary><p>先取出三个数位，分开放入变量。立方就是同一个数连乘三次，整数运算足够。</p><button class="copy">复制代码</button><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    int a = n / 100;
+    int b = n / 10 % 10;
+    int c = n % 10;
+    if (a*a*a + b*b*b + c*c*c == n)
+        cout &lt;&lt; "YES\n";
+    else
+        cout &lt;&lt; "NO\n";
+    return 0;
+}</pre><h3>跟着样例走</h3><p>153 / 10 = 15，15 % 10 = 5。1 + 125 + 27 = 153。原数 n 没改，所以能留到最后比较。</p><h3>容易错在哪里</h3><p>C++ 中 ^ 表示按位异或，不是乘方。要列出全部三位水仙花数，就让外层 n 从 100 走到 999。</p></details><details open><summary>再测一次</summary><div class="io"><div><b>输入</b><pre>100</pre></div><div><b>输出</b><pre>NO</pre></div></div></details></section><footer><span>程序设计　·　C++ 期末机考　 /　 复习初稿</span>12　/　40</footer></article><article id="p12"><header><span>UPC　/　STUDY</span>例 08　/　一重循环</header><section><h1>一直读到负数</h1><p class="task">读一串整数，遇到任意负数停止。输出此前非负数的个数和总和。至多一千个，每个不超过一万。</p><div class="io"><div><b>输入</b><pre>3 0 8 -2 9</pre></div><div><b>输出</b><pre>3 11</pre></div></div><details open><summary>思路与完整程序</summary><p>次数未知，用 while。每次先尝试读取，再判断是不是结束标记，最后才把数字计入。</p><button class="copy">复制代码</button><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int x, count = 0, sum = 0;
+    while (cin &gt;&gt; x &amp;&amp; x &gt;= 0) {
+        ++count;
+        sum += x;
+    }
+    cout &lt;&lt; count &lt;&lt; ' ' &lt;&lt; sum &lt;&lt; '\n';
+    return 0;
+}</pre><h3>跟着样例走</h3><p>读 3 后得到 (1,3)，读 0 后为 (2,3)，读 8 后为 (3,11)。−2 不满足条件，9 根本用不到。</p><h3>容易错在哪里</h3><p>负数不等于只认 −1。若改成求平均，先单独处理 count 为 0 的情况。</p></details><details open><summary>再测一次</summary><div class="io"><div><b>输入</b><pre>-7</pre></div><div><b>输出</b><pre>0 0</pre></div></div></details></section><footer><span>程序设计　·　C++ 期末机考　 /　 复习初稿</span>13　/　40</footer></article><article id="p13"><header><span>UPC　/　STUDY</span>例 09　/　一重循环</header><section><h1>阶乘从几开始乘</h1><p class="task">输入 n（0 到 20），输出 n!，约定 0! = 1。</p><div class="io"><div><b>输入</b><pre>5</pre></div><div><b>输出</b><pre>120</pre></div></div><details open><summary>思路与完整程序</summary><p>累加器从 0 开始，累乘器从 1 开始。把已经算好的部分保存在 ans 里，每轮只多乘一个数。</p><button class="copy">复制代码</button><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    long long ans = 1;
+    for (int i = 2; i &lt;= n; ++i) {
+        ans *= i;
+    }
+    cout &lt;&lt; ans &lt;&lt; '\n';
+    return 0;
+}</pre><h3>跟着样例走</h3><p>初始 1，乘 2 得 2，乘 3 得 6，乘 4 得 24，乘 5 得 120。n 是 0 或 1 时循环自然跳过。</p><h3>容易错在哪里</h3><p>常见 32 位 int 放不下 13!。这里按提纲末页的溢出提示补充 long long，常见 64 位也放不下 21!。</p></details><details open><summary>再测一次</summary><div class="io"><div><b>输入</b><pre>0</pre></div><div><b>输出</b><pre>1</pre></div></div></details></section><footer><span>程序设计　·　C++ 期末机考　 /　 复习初稿</span>14　/　40</footer></article><article id="p14"><header><span>UPC　/　STUDY</span>例 10　/　一重循环</header><section><h1>斐波那契的两个口袋</h1><p class="task">规定 F₀ = 0，F₁ = 1。输入 n（0 到 45），输出 Fₙ。</p><div class="io"><div><b>输入</b><pre>5</pre></div><div><b>输出</b><pre>5</pre></div></div><details open><summary>思路与完整程序</summary><p>左边存当前项，右边存下一项。先算两项之和，暂存后再把两个数向前推进一格。</p><button class="copy">复制代码</button><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    int a = 0, b = 1;
+    for (int i = 0; i &lt; n; ++i) {
+        int next = a + b;
+        a = b;
+        b = next;
+    }
+    cout &lt;&lt; a &lt;&lt; '\n';
+    return 0;
+}</pre><h3>跟着样例走</h3><p>(0,1) → (1,1) → (1,2) → (2,3) → (3,5) → (5,8)。移动五次读左边。</p><h3>容易错在哪里</h3><p>先写 a=b 再写 b=a+b 会把旧 a 弄丢。先看题面是从第 0 项还是第 1 项编号。</p></details><details open><summary>再测一次</summary><div class="io"><div><b>输入</b><pre>0</pre></div><div><b>输出</b><pre>0</pre></div></div></details></section><footer><span>程序设计　·　C++ 期末机考　 /　 复习初稿</span>15　/　40</footer></article><article id="p15"><header><span>UPC　/　STUDY</span>例 11　/　一重循环</header><section><h1>不用 sqrt 求平方根</h1><p class="task">6.5。输入 0 到 1000000 的实数 a，按提纲的迭代法求平方根，前后差小于 0.00001 即停。练习输出五位小数。</p><div class="io"><div><b>输入</b><pre>9</pre></div><div><b>输出</b><pre>3.00000</pre></div></div><details open><summary>思路与完整程序</summary><p>假设矩形面积为 a，猜一边为 x，另一边就是 a/x。让两边取平均，反复做，两边会越来越接近正方形的边长。</p><button class="copy">复制代码</button><pre>#include &lt;iostream&gt;
+#include &lt;iomanip&gt;
+#include &lt;cmath&gt;
+using namespace std;
+
+int main() {
+    double a;
+    cin &gt;&gt; a;
+    double x = 0;
+    if (a &gt; 0) {
+        x = a &gt;= 1 ? a : 1;
+        while (true) {
+            double next = (x + a / x) / 2;
+            double diff = fabs(next - x);
+            x = next;
+            if (diff &lt; 0.00001) break;
+        }
+    }
+    cout &lt;&lt; fixed &lt;&lt; setprecision(5) &lt;&lt; x &lt;&lt; '\n';
+    return 0;
+}</pre><h3>跟着样例走</h3><p>9 → 5 → 3.4 → 3.023529… → 3.000092… → 3.000000…，继续到相邻两次差达标。fabs 取绝对值，break 跳出当前循环。</p><h3>容易错在哪里</h3><p>先求差，再更新 x，否则差永远为 0。零单独处理。停止阈值与输出位数是两条要求，前者不保证每一位都正确舍入。</p></details><details open><summary>再测一次</summary><div class="io"><div><b>输入</b><pre>0</pre></div><div><b>输出</b><pre>0.00000</pre></div></div></details></section><footer><span>程序设计　·　C++ 期末机考　 /　 复习初稿</span>16　/　40</footer></article><article id="p16"><header><span>UPC　/　STUDY</span>例 12　/　多重循环</header><section><h1>列出区间内的素数</h1><p class="task">输入 n（1 到 10000），每行输出一个不超过 n 的素数，按从小到大排列。</p><div class="io"><div><b>输入</b><pre>10</pre></div><div><b>输出</b><pre>2
+3
+5
+7</pre></div></div><details open><summary>思路与完整程序</summary><p>外层挑候选数 x，内层找能整除它的因子。若 x = d × k，至少一个因子不会超过平方根，所以不必试到 x−1。</p><button class="copy">复制代码</button><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    for (int x = 2; x &lt;= n; ++x) {
+        int prime = 1;
+        for (int d = 2; d &lt;= x/d; ++d) {
+            if (x % d == 0) {
+                prime = 0;
+                break;
+            }
+        }
+        if (prime) cout &lt;&lt; x &lt;&lt; '\n';
+    }
+    return 0;
+}</pre><h3>跟着样例走</h3><p>x=2 时内层不执行，保留标记。x=9 时试 2 不行，试 3 刚好整除，标记改为 0。break 只结束试除，外层继续。</p><h3>容易错在哪里</h3><p>每个 x 都要重新设 prime。d &lt;= x/d 包含平方根，能筛掉 9 和 25；1 既不算素数也不算合数。</p></details><details open><summary>再测一次</summary><div class="io"><div><b>输入</b><pre>1</pre></div><div><b>输出</b><pre>（无可见字符）</pre></div></div></details></section><footer><span>程序设计　·　C++ 期末机考　 /　 复习初稿</span>17　/　40</footer></article><article id="p17"><header><span>UPC　/　STUDY</span>例 13　/　多重循环</header><section><h1>按坐标画空心梯形</h1><p class="task">TJ6.12 同类题。输入高度 n（1 到 30），顶边宽 n，以后每行宽度增加 2，居中，边界印星号。</p><div class="io"><div><b>输入</b><pre>3</pre></div><div><b>输出</b><pre>  ***
+ *   *
+*******</pre></div></div><details open><summary>思路与完整程序</summary><p>从第 0 行开始，左边界 L=n−1−i，右边界 R=L+n+2i−1。先输出 L 个空格，再逐列判断是否落在四条边上。</p><button class="copy">复制代码</button><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    for (int i = 0; i &lt; n; ++i) {
+        int L = n - 1 - i;
+        int R = L + n + 2*i - 1;
+        for (int j = 0; j &lt;= R; ++j) {
+            if (j &lt; L) cout &lt;&lt; ' ';
+            else if (i == 0 || i == n-1 ||
+                     j == L || j == R) cout &lt;&lt; '*';
+            else cout &lt;&lt; ' ';
+        }
+        cout &lt;&lt; '\n';
+    }
+    return 0;
+}</pre><h3>跟着样例走</h3><p>中间行 i=1，L=1、R=5。第 0 列留空，第 1、5 列印星，其余留空。换行放在内层结束后。</p><h3>容易错在哪里</h3><p>只输出到 R，避免行尾空格。提纲没给原图，考场要按实际顶边宽度和左右边界重算。</p></details><details open><summary>再测一次</summary><div class="io"><div><b>输入</b><pre>1</pre></div><div><b>输出</b><pre>*</pre></div></div></details></section><footer><span>程序设计　·　C++ 期末机考　 /　 复习初稿</span>18　/　40</footer></article><article id="p18"><header><span>UPC　/　STUDY</span>入门准备</header><section><h1>从一格到一排，再到一张表</h1><h3>下标从 0 开始</h3><p>int a[5]={8,3,7}; 建了 5 个位置，前三个显式填写，剩下两个自动补零。有效数据有几个由你记录，例如 n=3；容量是 5，不代表要打印 5 个。</p><table><tr><td>下标 i</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><td>a[i]</td><td>8</td><td>3</td><td>7</td><td>0</td><td>0</td></tr><tr><td>人的说法</td><td>第 1 个</td><td>第 2 个</td><td>第 3 个</td><td>空位</td><td>空位</td></tr></table><h3>手推一次插入</h3><p>把 6 插到第二个位置。先把下标 2 的 7 复制到 3，再把下标 1 的 3 复制到 2，最后把 6 写入下标 1。若从左向右搬，原来的 7 在被复制前就会丢掉。</p><pre>8 3 7 _ _
+8 3 7 7 _
+8 3 3 7 _
+8 6 3 7 _</pre><h3>矩阵的两个下标分别做什么</h3><p>int a[2][3] 有 2 行、3 列。第一行是 a[0][0]、a[0][1]、a[0][2]。最后一格为 a[1][2]。固定行号让列号变是在横着走；固定列号让行号变是在竖着走。</p><h3>常见越界</h3><p>a[5] 作为声明的一部分是开 5 格；在表达式里 a[5] 却是访问第 6 格。程序没有崩溃也不能证明没有越界。</p></section><footer><span>程序设计　·　C++ 期末机考　 /　 复习初稿</span>19　/　40</footer></article><article id="p19"><header><span>UPC　/　STUDY</span>例 14　/　一维数组</header><section><h1>一次扫描找最大值和位置</h1><p class="task">输入 n（1 到 100）和 n 个整数，求最大值及其首次出现的位置，位置从 1 数。</p><div class="io"><div><b>输入</b><pre>4
+-8 -3 -3 -7</pre></div><div><b>输出</b><pre>-3 2</pre></div></div><details open><summary>思路与完整程序</summary><p>数组像排好号的抽屉。只记冠军的下标 best，值可随时用 a[best] 拿到。第一个元素先当冠军。</p><button class="copy">复制代码</button><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n, a[100];
+    cin &gt;&gt; n;
+    for (int i=0; i&lt;n; ++i) cin &gt;&gt; a[i];
+    int best = 0;
+    for (int i=1; i&lt;n; ++i)
+        if (a[i] &gt; a[best]) best = i;
+    cout &lt;&lt; a[best] &lt;&lt; ' ' &lt;&lt; best+1 &lt;&lt; '\n';
+    return 0;
+}</pre><h3>跟着样例走</h3><p>初始冠军 −8，第二个数 −3 更大，best 改为 1。下一个 −3 打平，不换人。输出位置 1+1。</p><h3>容易错在哪里</h3><p>把最大值初始化成 0 会在全负数时失败。若要最后一次出现的位置，把 &gt; 改成 &gt;=。</p></details><details open><summary>再测一次</summary><div class="io"><div><b>输入</b><pre>1
+-9</pre></div><div><b>输出</b><pre>-9 1</pre></div></div></details></section><footer><span>程序设计　·　C++ 期末机考　 /　 复习初稿</span>20　/　40</footer></article><article id="p20"><header><span>UPC　/　STUDY</span>例 15　/　一维数组</header><section><h1>查找后插入一个数</h1><p class="task">输入 n（0 到 99）、n 个已升序排列的数和 x。在首个不小于 x 的数之前插入 x，输出新序列。</p><div class="io"><div><b>输入</b><pre>3
+2 5 8
+4</pre></div><div><b>输出</b><pre>2 4 5 8</pre></div></div><details open><summary>思路与完整程序</summary><p>先定位空位 p，再从尾部倒着搬。正着搬会用前一个值覆盖下一个还没来得及保存的数。</p><button class="copy">复制代码</button><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a[100], n, x;
+    cin &gt;&gt; n;
+    for (int i=0; i&lt;n; ++i) cin &gt;&gt; a[i];
+    cin &gt;&gt; x;
+    int p = 0;
+    while (p&lt;n &amp;&amp; a[p]&lt;x) ++p;
+    for (int i=n; i&gt;p; --i) a[i]=a[i-1];
+    a[p]=x;
+    ++n;
+    for (int i=0; i&lt;n; ++i) {
+        if (i) cout &lt;&lt; ' ';
+        cout &lt;&lt; a[i];
+    }
+    cout &lt;&lt; '\n';
+    return 0;
+}</pre><h3>跟着样例走</h3><p>p=1。把 8 搬到下标 3，把 5 搬到下标 2，最后把 4 放进下标 1。有效长度从 3 变 4。</p><h3>容易错在哪里</h3><p>先检查 p&lt;n，再访问 a[p]。空数组、插最前、插最后都要能做。容量要比原长度多一格。</p></details><details open><summary>再测一次</summary><div class="io"><div><b>输入</b><pre>0
+7</pre></div><div><b>输出</b><pre>7</pre></div></div></details></section><footer><span>程序设计　·　C++ 期末机考　 /　 复习初稿</span>21　/　40</footer></article><article id="p21"><header><span>UPC　/　STUDY</span>例 16　/　一维数组</header><section><h1>删除所有指定值</h1><p class="task">输入 n（0 到 100）、n 个整数和目标 x。删除全部 x，保持其他数原来的顺序。空序列输出空行。</p><div class="io"><div><b>输入</b><pre>5
+2 7 7 3 7
+7</pre></div><div><b>输出</b><pre>2 3</pre></div></div><details open><summary>思路与完整程序</summary><p>让 i 负责读，让 k 指向下一个可写位置。看见要保留的数才写入并推进 k，最后 k 就是新长度。</p><button class="copy">复制代码</button><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n, a[100], x;
+    cin &gt;&gt; n;
+    for (int i=0; i&lt;n; ++i) cin &gt;&gt; a[i];
+    cin &gt;&gt; x;
+    int k=0;
+    for (int i=0; i&lt;n; ++i) {
+        if (a[i] != x) {
+            a[k] = a[i];
+            ++k;
+        }
+    }
+    for (int i=0; i&lt;k; ++i) {
+        if (i) cout &lt;&lt; ' ';
+        cout &lt;&lt; a[i];
+    }
+    cout &lt;&lt; '\n';
+    return 0;
+}</pre><h3>跟着样例走</h3><p>先把 2 写到 0，连续两个 7 都跳过，把 3 写到 1。最后 k=2，即使后面还有旧数据，也不能再输出。</p><h3>容易错在哪里</h3><p>删除时每发现一个就左移，容易漏掉相邻目标。这里 k 永远不会跑到 i 前面，故不会覆盖未读数据。</p></details><details open><summary>再测一次</summary><div class="io"><div><b>输入</b><pre>2
+1 1
+1</pre></div><div><b>输出</b><pre>（无可见字符）</pre></div></div></details></section><footer><span>程序设计　·　C++ 期末机考　 /　 复习初稿</span>22　/　40</footer></article><article id="p22"><header><span>UPC　/　STUDY</span>例 17　/　一维数组</header><section><h1>选择排序</h1><p class="task">输入 n（1 到 100）和 n 个整数，按从小到大的顺序输出。</p><div class="io"><div><b>输入</b><pre>4
+5 1 4 2</pre></div><div><b>输出</b><pre>1 2 4 5</pre></div></div><details open><summary>思路与完整程序</summary><p>把数组想成左右两段。左边已经排好，右边还没排。每轮把右边最小值的下标记下来，整轮结束只交换一次。</p><button class="copy">复制代码</button><pre>#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+
+int main() {
+    int n, a[100];
+    cin &gt;&gt; n;
+    for (int i=0; i&lt;n; ++i) cin &gt;&gt; a[i];
+    for (int i=0; i+1&lt;n; ++i) {
+        int k=i;
+        for (int j=i+1; j&lt;n; ++j)
+            if (a[j]&lt;a[k]) k=j;
+        swap(a[i],a[k]);
+    }
+    for (int i=0; i&lt;n; ++i) {
+        if (i) cout &lt;&lt; ' ';
+        cout &lt;&lt; a[i];
+    }
+    cout &lt;&lt; '\n';
+    return 0;
+}</pre><h3>跟着样例走</h3><p>第一轮 1 和 5 交换，变成 1 5 4 2。第二轮 2 和 5 交换，变成 1 2 4 5。第三轮最小值已在位。</p><h3>容易错在哪里</h3><p>每轮 k 从 i 开始，不能回头挑已排好的元素。若允许用库函数，可用 sort(a,a+n)，结束位置不包含在内。</p></details><details open><summary>再测一次</summary><div class="io"><div><b>输入</b><pre>1
+8</pre></div><div><b>输出</b><pre>8</pre></div></div></details></section><footer><span>程序设计　·　C++ 期末机考　 /　 复习初稿</span>23　/　40</footer></article><article id="p23"><header><span>UPC　/　STUDY</span>例 18　/　一维数组</header><section><h1>用下标统计树种</h1><p class="task">8.35 打表思路练习。输入 n（0 到 1000），再输入 n 个编号，每个在 1 到 5 之间。按编号输出各自出现次数。</p><div class="io"><div><b>输入</b><pre>6
+3 1 3 5 1 3</pre></div><div><b>输出</b><pre>2 0 3 0 1</pre></div></div><details open><summary>思路与完整程序</summary><p>给每个编号分配一个计数器。读到编号 3，就给第 3 号格子加一。无需保存每一棵树。</p><button class="copy">复制代码</button><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n, freq[6] = {};
+    cin &gt;&gt; n;
+    for (int i=0; i&lt;n; ++i) {
+        int id;
+        cin &gt;&gt; id;
+        ++freq[id];
+    }
+    for (int id=1; id&lt;=5; ++id) {
+        if (id&gt;1) cout &lt;&lt; ' ';
+        cout &lt;&lt; freq[id];
+    }
+    cout &lt;&lt; '\n';
+    return 0;
+}</pre><h3>跟着样例走</h3><p>第 3 格被加三次，第 1 格加两次，第 5 格加一次。所有格子之和应等于 6，可用来验算。</p><h3>容易错在哪里</h3><p>编号 5 对应下标 5，所以开 6 格并让第 0 格闲置。={} 让所有计数器从零开始。</p></details><details open><summary>再测一次</summary><div class="io"><div><b>输入</b><pre>0</pre></div><div><b>输出</b><pre>0 0 0 0 0</pre></div></div></details></section><footer><span>程序设计　·　C++ 期末机考　 /　 复习初稿</span>24　/　40</footer></article><article id="p24"><header><span>UPC　/　STUDY</span>例 19　/　二维数组</header><section><h1>矩阵转置</h1><p class="task">输入行数 r、列数 c（均为 1 到 20），再输入矩阵。输出转置后的矩阵。</p><div class="io"><div><b>输入</b><pre>2 3
+1 2 3
+4 5 6</pre></div><div><b>输出</b><pre>1 4
+2 5
+3 6</pre></div></div><details open><summary>思路与完整程序</summary><p>a[i][j] 的第一项是行，第二项是列。原来的第 j 列要成为新矩阵的第 j 行，所以按列取数即可。</p><button class="copy">复制代码</button><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int r, c, a[20][20];
+    cin &gt;&gt; r &gt;&gt; c;
+    for (int i=0; i&lt;r; ++i)
+        for (int j=0; j&lt;c; ++j)
+            cin &gt;&gt; a[i][j];
+    for (int j=0; j&lt;c; ++j) {
+        for (int i=0; i&lt;r; ++i) {
+            if (i) cout &lt;&lt; ' ';
+            cout &lt;&lt; a[i][j];
+        }
+        cout &lt;&lt; '\n';
+    }
+    return 0;
+}</pre><h3>跟着样例走</h3><p>固定 j=0，依次取 a[0][0]、a[1][0]，得到 1 4。下一个 j 取 2 5。最终有 3 行，每行 2 列。</p><h3>容易错在哪里</h3><p>用 2×3 测，别只用方阵。每行求和则固定 i，内层遍历 j，且每换一行都把 sum 清零。</p></details><details open><summary>再测一次</summary><div class="io"><div><b>输入</b><pre>1 2
+3 5</pre></div><div><b>输出</b><pre>3
+5</pre></div></div></details></section><footer><span>程序设计　·　C++ 期末机考　 /　 复习初稿</span>25　/　40</footer></article><article id="p25"><header><span>UPC　/　STUDY</span>例 20　/　二维数组</header><section><h1>两条对角线求和</h1><p class="task">输入 n（1 到 30）和 n 阶方阵，元素绝对值不超过 100。输出两条对角线的元素和，交点只计一次。</p><div class="io"><div><b>输入</b><pre>3
+1 2 3
+4 5 6
+7 8 9</pre></div><div><b>输出</b><pre>25</pre></div></div><details open><summary>思路与完整程序</summary><p>主对角线满足行列相等，副对角线满足行列之和为 n−1。每个格子只问一次“是否属于其中至少一条”。</p><button class="copy">复制代码</button><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n, sum=0;
+    cin &gt;&gt; n;
+    for (int i=0; i&lt;n; ++i) {
+        for (int j=0; j&lt;n; ++j) {
+            int x;
+            cin &gt;&gt; x;
+            if (i==j || i+j==n-1) sum+=x;
+        }
+    }
+    cout &lt;&lt; sum &lt;&lt; '\n';
+    return 0;
+}</pre><h3>跟着样例走</h3><p>选中左上 1、右上 3、中心 5、左下 7、右下 9。中心同时满足两个条件，但加法只执行一次。</p><h3>容易错在哪里</h3><p>两个独立 if 各加一次会重复计算中心。若只需一次扫描，可以读一个数就处理一个数。</p></details><details open><summary>再测一次</summary><div class="io"><div><b>输入</b><pre>1
+6</pre></div><div><b>输出</b><pre>6</pre></div></div></details></section><footer><span>程序设计　·　C++ 期末机考　 /　 复习初稿</span>26　/　40</footer></article><article id="p26"><header><span>UPC　/　STUDY</span>入门准备</header><section><h1>两种字符串放在一起看</h1><pre>string x = "cat";
+char y[4] = "cat";</pre><table><tr><td>位置</td><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><td>y 里面存的内容</td><td>c</td><td>a</td><td>t</td><td>\0</td></tr></table><h3>结束标记不是数字 0</h3><p>C 风格字符串要用一个值为零的字符标记结束。strlen(y) 为 3，sizeof(y) 在这个声明所在作用域里为 4。若数组没有结束标记，strlen 可能继续访问数组之外。</p><h3>怎样比较内容</h3><p>string 用 x=="cat"。字符数组用 strcmp(y,"cat")==0，因为相同就返回 0。比较两个字符数组直接写 == 通常比较的是地址。一个字母写 'c'，一个字符串写 "c"。</p><h3>长度、位置和遍历</h3><p>x.size() 表示长度。第一个字符为 x[0]，最后一个有效字符下标为长度减一。先确认字符串非空再取最后一位。样例范围较小，代码用 (int) 把长度转为有符号整数，避免空串长度减一发生无符号回绕。</p><h3>同一行数据的两种理解</h3><p>输入 red blue。用 cin &gt;&gt; x 只得到 red。直接用 getline(cin,x) 会读到 red blue，其中空格算 1 个字符。若必须保留前导空格，不能先跳过全部空白。</p><h3>逐个字符处理的范围</h3><p>本讲义的字符题处理英文字母、数字和常见标点。用普通 string 存 UTF-8 中文时，一个汉字可能占多个字节，不能直接照搬逐字节反转。</p></section><footer><span>程序设计　·　C++ 期末机考　 /　 复习初稿</span>27　/　40</footer></article><article id="p27"><header><span>UPC　/　STUDY</span>例 21　/　字符串一 · 字符处理</header><section><h1>大小写互换并统计数字</h1><p class="task">10.3 同类题。读一整行英文、数字、空格和标点。大小写互换后输出整行，第二行输出数字字符个数。</p><div class="io"><div><b>输入</b><pre>Hi 20!</pre></div><div><b>输出</b><pre>hI 20!
+2</pre></div></div><details open><summary>思路与完整程序</summary><p>char 装一个字符，string 装一串字符。用 getline 保留空格。常见评测环境里英文字母按顺序编码，先求距起点多远，再加到另一组起点上。</p><button class="copy">复制代码</button><pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string s;
+    getline(cin,s);
+    int digits=0;
+    for (int i=0; i&lt;(int)s.size(); ++i) {
+        char c=s[i];
+        if (c&gt;='A' &amp;&amp; c&lt;='Z')
+            s[i]=c-'A'+'a';
+        else if (c&gt;='a' &amp;&amp; c&lt;='z')
+            s[i]=c-'a'+'A';
+        else if (c&gt;='0' &amp;&amp; c&lt;='9')
+            ++digits;
+    }
+    cout &lt;&lt; s &lt;&lt; '\n' &lt;&lt; digits &lt;&lt; '\n';
+    return 0;
+}</pre><h3>跟着样例走</h3><p>H 距 A 七格，于是换到 a 后七格的 h。空格不动。字符 2 和 0 各贡献一次，统计的是个数，不是数值的和。</p><h3>容易错在哪里</h3><p>不要写 '0'&lt;=c&lt;='9'。两个比较要用 &amp;&amp; 连接。字符 '0' 和数字 0 不同，字符 '7' 减 '0' 才得到数值 7。</p></details><details open><summary>再测一次</summary><div class="io"><div><b>输入</b><pre>aZ09</pre></div><div><b>输出</b><pre>Az09
+2</pre></div></div></details></section><footer><span>程序设计　·　C++ 期末机考　 /　 复习初稿</span>28　/　40</footer></article><article id="p28"><header><span>UPC　/　STUDY</span>例 22　/　字符串一 · 字符处理</header><section><h1>判断回文</h1><p class="task">输入一个不含空格、长度为 1 到 100 的单词或数字串，区分大小写。正反相同输出 YES，否则 NO。</p><div class="io"><div><b>输入</b><pre>01210</pre></div><div><b>输出</b><pre>YES</pre></div></div><details open><summary>思路与完整程序</summary><p>用两个下标指向首尾。只要发现一对不同就结束。这样也能保留数字串开头的 0。</p><button class="copy">复制代码</button><pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string s;
+    cin &gt;&gt; s;
+    int l=0, r=(int)s.size()-1;
+    while (l&lt;r &amp;&amp; s[l]==s[r]) {
+        ++l;
+        --r;
+    }
+    if (l&gt;=r) cout &lt;&lt; "YES\n";
+    else cout &lt;&lt; "NO\n";
+    return 0;
+}</pre><h3>跟着样例走</h3><p>先比两端的 0，再比两个 1。剩下中间的 2 不必比较。偶数长度回文会让两个下标交错。</p><h3>容易错在哪里</h3><p>若单词为 abca，外层相同并不能马上判断 YES，还要继续比较 b、c。</p></details><details open><summary>再测一次</summary><div class="io"><div><b>输入</b><pre>abca</pre></div><div><b>输出</b><pre>NO</pre></div></div></details></section><footer><span>程序设计　·　C++ 期末机考　 /　 复习初稿</span>29　/　40</footer></article><article id="p29"><header><span>UPC　/　STUDY</span>例 23　/　字符串二 · 输入停止</header><section><h1>遇到 stop 才停止</h1><p class="task">10.12。输入若干以空白隔开的单词，可能跨行。输出第一个 stop 之前的单词数，stop 本身不计。</p><div class="io"><div><b>输入</b><pre>go stoplight
+UP stop later</pre></div><div><b>输出</b><pre>3</pre></div></div><details open><summary>思路与完整程序</summary><p>题目按词计数，cin &gt;&gt; word 会跳过空白，包括换行。先检查是否成功读到单词，再比较它和结束词。</p><button class="copy">复制代码</button><pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string word;
+    int cnt=0;
+    while (cin &gt;&gt; word &amp;&amp; word!="stop") {
+        ++cnt;
+    }
+    cout &lt;&lt; cnt &lt;&lt; '\n';
+    return 0;
+}</pre><h3>跟着样例走</h3><p>go、stoplight、UP 都不是完整的 stop。第四个词触发停止，之后的 later 不处理。若没有 stop，输入结束也会退出。</p><h3>容易错在哪里</h3><p>string 可以用 == 比内容。若老师要求 char 数组，可写 char s[101]; while(scanf("%100s",s)==1 &amp;&amp; strcmp(s,"stop")!=0) ++cnt; 需包含 cstdio、cstring，且单词最多 100 字符。</p></details><details open><summary>再测一次</summary><div class="io"><div><b>输入</b><pre>stop</pre></div><div><b>输出</b><pre>0</pre></div></div></details></section><footer><span>程序设计　·　C++ 期末机考　 /　 复习初稿</span>30　/　40</footer></article><article id="p30"><header><span>UPC　/　STUDY</span>例 24　/　字符串二 · 输入停止</header><section><h1>读完组数再读整行</h1><p class="task">第一行 T，此后恰好 T 行，每行长度不超过 100，可为空。统计每行普通空格的个数。</p><div class="io"><div><b>输入</b><pre>3
+A B
+
+ C  D</pre></div><div><b>输出</b><pre>1
+0
+3</pre></div></div><details open><summary>思路与完整程序</summary><p>读完 T，行末换行还留着。ignore 丢弃第一行剩余部分，接下来每次 getline 恰好读取一行，包含开头和末尾空格。</p><button class="copy">复制代码</button><pre>#include &lt;iostream&gt;
+#include &lt;limits&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    int T;
+    cin &gt;&gt; T;
+    cin.ignore(numeric_limits&lt;streamsize&gt;::max(), '\n');
+    for (int k=0; k&lt;T; ++k) {
+        string s;
+        getline(cin,s);
+        int cnt=0;
+        for (char c : s)
+            if (c==' ') ++cnt;
+        cout &lt;&lt; cnt &lt;&lt; '\n';
+    }
+    return 0;
+}</pre><h3>跟着样例走</h3><p>第一行有一个空格，第二行是真正的空行，第三行开头一个、中间两个。for(char c : s) 每轮把一个字符复制给 c。</p><h3>容易错在哪里</h3><p>ignore 只在组数后做一次。cin &gt;&gt; ws 会把有意义的行首空格和空行一起跳过，这题不能用。</p></details><details open><summary>再测一次</summary><div class="io"><div><b>输入</b><pre>1
+abc</pre></div><div><b>输出</b><pre>0</pre></div></div></details></section><footer><span>程序设计　·　C++ 期末机考　 /　 复习初稿</span>31　/　40</footer></article><article id="p31"><header><span>UPC　/　STUDY</span>入门准备</header><section><h1>函数和指针，先看谁会变</h1><pre>int twice(int x) {
+    x = x * 2;
+    return x;
+}
+// 在 main 内：
+int a=3;
+int b=twice(a); // a 仍是 3，b 为 6</pre><h3>把调用拆成四步</h3><p>把 a 的值 3 复制给 x。执行 x=x*2。return 送回 6 并结束本次调用。最后把 6 存进 b。函数写在 main 前，编译器才能先知道它的名字和参数；也可以先声明再定义。</p><table><tr><td>写法</td><td>含义</td><td>改变原变量吗</td></tr><tr><td>void f(int x)</td><td>按值复制，x 是局部变量</td><td>给 x 赋值不改变原数</td></tr><tr><td>void f(int&amp; x)</td><td>引用，x 是原变量的另一个名字</td><td>给 x 赋值会改变原数</td></tr><tr><td>void f(int* p)</td><td>接收地址，调用时传 &amp;a</td><td>给 *p 赋值会改变 a</td></tr><tr><td>void f(int a[], int n)</td><td>传入首元素地址和长度</td><td>给 a[i] 赋值会改原数组</td></tr></table><pre>int x=8;
+int* p=&amp;x;  // p 保存 x 的地址
+*p=11;      // 沿地址找到 x，写入 11
+int&amp; r=x;   // r 是 x 的别名
+r+=2;       // 现在 x 和 *p 都是 13</pre><h3>读懂 const Team&amp; a</h3><p>&amp; 在声明里可以表示引用，在 &amp;x 这种表达式里表示取地址。const Team&amp; 表示只读引用，避免复制整条记录，也不允许通过这个名字修改原记录。未指向有效对象的指针不能解引用。</p></section><footer><span>程序设计　·　C++ 期末机考　 /　 复习初稿</span>32　/　40</footer></article><article id="p32"><header><span>UPC　/　STUDY</span>例 25　/　函数、数组与指针</header><section><h1>从调用倒推函数</h1><p class="task">TJ7.01 技法改编。给出 int ans=countStars(s,n);，其中 s 是长度 n 的字符数组。输入一个不超过 100 字符的单词，输出其中星号数量。</p><div class="io"><div><b>输入</b><pre>a**b*</pre></div><div><b>输出</b><pre>3</pre></div></div><details open><summary>思路与完整程序</summary><p>看等号左边，调用者需要整数结果。看括号里面，依次需要字符数组和长度。函数只读取数组，用 const 声明不通过它改内容。</p><button class="copy">复制代码</button><pre>#include &lt;iostream&gt;
+#include &lt;iomanip&gt;
+#include &lt;cstring&gt;
+using namespace std;
+int countStars(const char s[], int n) {
+    int cnt=0;
+    for (int i=0; i&lt;n; ++i)
+        if (s[i]=='*') ++cnt;
+    return cnt;
+}
+int main() {
+    char s[101];
+    cin &gt;&gt; setw(101) &gt;&gt; s;
+    int n = strlen(s);
+    int ans = countStars(s,n);
+    cout &lt;&lt; ans &lt;&lt; '\n';
+    return 0;
+}</pre><h3>跟着样例走</h3><p>s 的有效下标是 0 到 4，星号在 1、2、4。strlen 不把结尾的空字符算进去。return 把 3 交还给 main 中的 ans。</p><h3>容易错在哪里</h3><p>char s[101] 最多容纳 100 个普通字符，最后一格留给 '\0'。只要求提交函数时，平台已给 main 就不要再交一个。</p></details><details open><summary>再测一次</summary><div class="io"><div><b>输入</b><pre>abc</pre></div><div><b>输出</b><pre>0</pre></div></div></details></section><footer><span>程序设计　·　C++ 期末机考　 /　 复习初稿</span>33　/　40</footer></article><article id="p33"><header><span>UPC　/　STUDY</span>例 26　/　函数、数组与指针</header><section><h1>最大公约数</h1><p class="task">输入两个 0 到 1000000 的整数，不同时为 0。用函数求最大公约数。</p><div class="io"><div><b>输入</b><pre>48 18</pre></div><div><b>输出</b><pre>6</pre></div></div><details open><summary>思路与完整程序</summary><p>若 a = q × b + r，能同时整除 a、b 的数也能整除 r。反过来也成立，所以把 (a,b) 换为 (b,r)，公约数不变，第二个数不断缩小。</p><button class="copy">复制代码</button><pre>#include &lt;iostream&gt;
+using namespace std;
+int myGcd(int a, int b) {
+    while (b!=0) {
+        int r=a%b;
+        a=b;
+        b=r;
+    }
+    return a;
+}
+int main() {
+    int a,b;
+    cin &gt;&gt; a &gt;&gt; b;
+    cout &lt;&lt; myGcd(a,b) &lt;&lt; '\n';
+    return 0;
+}</pre><h3>跟着样例走</h3><p>48 除 18 余 12，18 除 12 余 6，12 除 6 余 0。数对变成 (6,0)，返回第一个数。</p><h3>容易错在哪里</h3><p>b 为 0 时不能再取余。按值传入的 a、b 是副本，函数内部的变化不会修改 main 里的变量。</p></details><details open><summary>再测一次</summary><div class="io"><div><b>输入</b><pre>0 7</pre></div><div><b>输出</b><pre>7</pre></div></div></details></section><footer><span>程序设计　·　C++ 期末机考　 /　 复习初稿</span>34　/　40</footer></article><article id="p34"><header><span>UPC　/　STUDY</span>例 27　/　函数、数组与指针</header><section><h1>指针怎样带回两个结果</h1><p class="task">读入 1 到 100 个整数，开头给 n。写一个函数，使用两个指针把最小值、最大值送回主函数。</p><div class="io"><div><b>输入</b><pre>4
+5 -2 9 3</pre></div><div><b>输出</b><pre>-2 9</pre></div></div><details open><summary>思路与完整程序</summary><p>普通参数像复印件，改副本不影响原件。传 &amp;lo 是交出原件的位置，函数用 *low 就能访问这个位置存放的值。void 表示不通过 return 给出数值。</p><button class="copy">复制代码</button><pre>#include &lt;iostream&gt;
+using namespace std;
+void bounds(const int a[],int n,int *low,int *high) {
+    *low = a[0];
+    *high = a[0];
+    for (int i=1; i&lt;n; ++i) {
+        if (a[i]&lt;*low) *low=a[i];
+        if (a[i]&gt;*high) *high=a[i];
+    }
+}
+int main() {
+    int n, a[100], lo, hi;
+    cin &gt;&gt; n;
+    for (int i=0; i&lt;n; ++i) cin &gt;&gt; a[i];
+    bounds(a,n,&amp;lo,&amp;hi);
+    cout &lt;&lt; lo &lt;&lt; ' ' &lt;&lt; hi &lt;&lt; '\n';
+    return 0;
+}</pre><h3>跟着样例走</h3><p>low 指向 lo，high 指向 hi。先写入 5、5，遇 −2 修改 lo，遇 9 修改 hi，遇 3 都不改。回到 main，结果仍在。</p><h3>容易错在哪里</h3><p>声明 int *p 表示 p 存地址，表达式 *p 表示访问目标。数组参数不会自动带上长度。n 必须大于 0 才能用 a[0]。</p></details><details open><summary>再测一次</summary><div class="io"><div><b>输入</b><pre>1
+-5</pre></div><div><b>输出</b><pre>-5 -5</pre></div></div></details></section><footer><span>程序设计　·　C++ 期末机考　 /　 复习初稿</span>35　/　40</footer></article><article id="p35"><header><span>UPC　/　STUDY</span>例 28　/　结构体与类</header><section><h1>结构体找最高分</h1><p class="task">3441 同类题。先读 n（1 到 100），每行一个不含空格的名字和一个整数分数。输出最高分同学的名字及分数，同分取最早输入者。</p><div class="io"><div><b>输入</b><pre>3
+Lin 81
+An 95
+Bo 95</pre></div><div><b>输出</b><pre>An 95</pre></div></div><details open><summary>思路与完整程序</summary><p>把属于同一个人的姓名和分数放进 struct。a[i] 代表第 i 个位置的一整条记录，用点号访问其中一项。</p><button class="copy">复制代码</button><pre>#include &lt;string&gt;
+#include &lt;iostream&gt;
+using namespace std;
+struct Student {
+    string name;
+    int score;
+};
+int main() {
+    int n, best=0;
+    Student a[100];
+    cin &gt;&gt; n;
+    for (int i=0; i&lt;n; ++i) {
+        cin &gt;&gt; a[i].name &gt;&gt; a[i].score;
+        if (a[i].score &gt; a[best].score)
+            best=i;
+    }
+    cout &lt;&lt; a[best].name &lt;&lt; ' '
+         &lt;&lt; a[best].score &lt;&lt; '\n';
+    return 0;
+}</pre><h3>跟着样例走</h3><p>读 Lin 时与自己比较。An 分更高，best 改为 1。Bo 同分，严格大于不成立，保留 An。</p><h3>容易错在哪里</h3><p>只保存最高分会丢掉对应的姓名。结构体定义后面要加分号。</p></details><details open><summary>再测一次</summary><div class="io"><div><b>输入</b><pre>1
+Mo 0</pre></div><div><b>输出</b><pre>Mo 0</pre></div></div></details></section><footer><span>程序设计　·　C++ 期末机考　 /　 复习初稿</span>36　/　40</footer></article><article id="p36"><header><span>UPC　/　STUDY</span>例 29　/　结构体与类</header><section><h1>联赛排名的三层条件</h1><p class="task">3411 同类题。输入 n（1 到 100），然后每队一行，给不含空格的队名、积分、净胜球。积分高者优先，再比净胜球高者，仍相同按队名字典序升序。每行输出一个队名。</p><div class="io"><div><b>输入</b><pre>4
+B 9 2
+D 10 0
+C 9 3
+A 9 2</pre></div><div><b>输出</b><pre>D
+C
+A
+B</pre></div></div><details open><summary>思路与完整程序</summary><p>比较函数回答一个问题：a 应当排在 b 前面吗？只有上一项打平才比较下一项。sort 把整个结构体一起移动。</p><button class="copy">复制代码</button><pre>#include &lt;string&gt;
+#include &lt;iostream&gt;
+#include &lt;algorithm&gt;
+using namespace std;
+struct Team {
+    string name;
+    int pts, gd;
+};
+bool beforeTeam(const Team&amp; a, const Team&amp; b) {
+    if (a.pts!=b.pts) return a.pts&gt;b.pts;
+    if (a.gd!=b.gd) return a.gd&gt;b.gd;
+    return a.name&lt;b.name;
+}
+int main() {
+    int n;
+    Team a[100];
+    cin &gt;&gt; n;
+    for (int i=0; i&lt;n; ++i)
+        cin &gt;&gt; a[i].name &gt;&gt; a[i].pts &gt;&gt; a[i].gd;
+    sort(a,a+n,beforeTeam);
+    for (int i=0; i&lt;n; ++i)
+        cout &lt;&lt; a[i].name &lt;&lt; '\n';
+    return 0;
+}</pre><h3>跟着样例走</h3><p>D 积分 10 排第一。其他队同为 9 分，C 净胜球多排第二。A、B 前两项相同，按字典序 A 在前。</p><h3>容易错在哪里</h3><p>比较函数不能用 &gt;=。两个完全相同的对象，谁都不应排在对方前面。练习中的并列规则为自拟。</p></details><details open><summary>再测一次</summary><div class="io"><div><b>输入</b><pre>2
+X 1 -1
+Y 1 0</pre></div><div><b>输出</b><pre>Y
+X</pre></div></div></details></section><footer><span>程序设计　·　C++ 期末机考　 /　 复习初稿</span>37　/　40</footer></article><article id="p37"><header><span>UPC　/　STUDY</span>例 30　/　结构体与类</header><section><h1>真正写一个类</h1><p class="task">面向对象补充。输入矩形长、宽（1 到 1000）。主函数用 Rectangle r(x,y); 创建对象，输出 r.area() 和 r.perimeter()。</p><div class="io"><div><b>输入</b><pre>3 5</pre></div><div><b>输出</b><pre>15 16</pre></div></div><details open><summary>思路与完整程序</summary><p>类像一张设计图，对象是根据图造出的具体矩形。private 下放内部数据，public 下放外部可以调用的操作。构造函数与类同名，没有返回类型。</p><button class="copy">复制代码</button><pre>#include &lt;iostream&gt;
+using namespace std;
+class Rectangle {
+private:
+    int w, h;
+public:
+    Rectangle(int x, int y) {
+        w=x;
+        h=y;
+    }
+    int area() const { return w*h; }
+    int perimeter() const { return 2*(w+h); }
+};
+int main() {
+    int x,y;
+    cin &gt;&gt; x &gt;&gt; y;
+    Rectangle r(x,y);
+    cout &lt;&lt; r.area() &lt;&lt; ' '
+         &lt;&lt; r.perimeter() &lt;&lt; '\n';
+    return 0;
+}</pre><h3>跟着样例走</h3><p>创建 r 时，构造函数把 3 存到 w、5 存到 h。面积函数读取它们相乘，周长函数先加再乘 2。末尾 const 说明调用不会修改对象。</p><h3>容易错在哪里</h3><p>class 默认成员私有，struct 默认公开。若漏写 public:，main 不能调用这些方法。创建两个对象时，各有自己的一份 w 和 h。</p></details><details open><summary>再测一次</summary><div class="io"><div><b>输入</b><pre>1 1</pre></div><div><b>输出</b><pre>1 4</pre></div></div></details></section><footer><span>程序设计　·　C++ 期末机考　 /　 复习初稿</span>38　/　40</footer></article><article id="p38"><header><span>UPC　/　STUDY</span>自测　/　先做后看</header><section><h1>十题计时练习</h1><h3>建议分配 120 分钟</h3><p>先花 5 分钟浏览，前四题 30 分钟，数组两题 25 分钟，字符串两题 20 分钟，函数与类 30 分钟，最后留 10 分钟排查。下面是自拟训练卷，非考试原题。</p><table><tr><td>题</td><td>独立完成，不看程序</td><td>自检输入 → 输出（/ 表示换行）</td></tr><tr><td>1</td><td>首行 T，每组两整数 a,b（0 到 100），输出两者平均值，保留一位小数。</td><td>2 / 1 4 / 0 0 → 2.5 / 0.0</td></tr><tr><td>2</td><td>输入 0 到 100 的成绩，90 以上含 90 输出 A，60 到 89 输出 B，其余 C。</td><td>90 → A</td></tr><tr><td>3</td><td>输入 0 到 10⁸ 的整数，输出各位和。</td><td>307 → 10</td></tr><tr><td>4</td><td>输入 n（1 到 20），第 i 行输出 i 个星号，i 从 1 起。</td><td>3 → * / ** / ***</td></tr><tr><td>5</td><td>输入 n（1 到 100）、n 个整数和 x，输出 x 首次出现的位置，从 1 数，没找到输出 0。</td><td>4 / 3 8 8 1 / 8 → 2</td></tr><tr><td>6</td><td>输入 n（1 到 10）及 n 阶方阵，元素在 ±100 内，只输出副对角线的和。</td><td>2 / 1 2 / 3 4 → 5</td></tr><tr><td>7</td><td>输入一行英文及空格，输出大写字母数。</td><td>Ab C → 2</td></tr><tr><td>8</td><td>逐词读到 stop，输出此前长度恰为 3 的词数。最多 100 词。</td><td>cat a dog stop → 2</td></tr><tr><td>9</td><td>写 void order(int* a,int* b)，主函数读两整数并调用它，再用空格分隔从小到大输出。</td><td>9 2 → 2 9</td></tr><tr><td>10</td><td>写 Square 类，构造函数接收边长（整数 1 到 100），成员函数 area 返回面积。读边长并输出面积。</td><td>7 → 49</td></tr></table></section><footer><span>程序设计　·　C++ 期末机考　 /　 复习初稿</span>39　/　40</footer></article><article id="p39"><header><span>UPC　/　STUDY</span>自测　/　检查清单</header><section><h1>交卷后按错因回看</h1><table><tr><td>题</td><td>解题关键</td><td>回看例题</td></tr><tr><td>1</td><td>循环 T 次，(a+b)/2.0，fixed 配合 setprecision(1)。</td><td>01、02</td></tr><tr><td>2</td><td>先判断 &gt;=90，再判断 &gt;=60。补测 59、60、89。</td><td>06</td></tr><tr><td>3</td><td>初值 sum=0，只要 n&gt;0 就加 n%10，再 n/=10。输入 0 时直接得 0。</td><td>04、08</td></tr><tr><td>4</td><td>外层控制行号，内层从 1 到 i 打星，内层结束后换行。</td><td>13</td></tr><tr><td>5</td><td>位置设为 0，找到后保存 i+1 并 break。</td><td>14、15</td></tr><tr><td>6</td><td>仅在 i+j==n-1 时加，不额外加中心。</td><td>20</td></tr><tr><td>7</td><td>用 getline，满足 c&gt;='A' &amp;&amp; c&lt;='Z' 才加一。</td><td>21</td></tr><tr><td>8</td><td>先判断不是 stop，再判断 word.size()==3。</td><td>23</td></tr><tr><td>9</td><td>传 &amp;x、&amp;y。若 *a&gt;*b 则 swap(*a,*b)，交换地址副本没有用。</td><td>27</td></tr><tr><td>10</td><td>private 保存边长，public 构造时赋值，area 返回边长乘自身。</td><td>30</td></tr></table><h3>题号对照与缺失信息</h3><p>老师点名的 Problemset 1000–1008 仍需在课程平台逐题练习。PDF 给出了 1002 的详细题面，其余题不能仅凭编号推断。数星星、南门的树、空心梯形、学霸猫和中超联赛按提纲提示另编练习，分别见例 25、18、13、28、29。</p><h3>提交前的最后一分钟</h3><p>编译失败先看第一条错误。答案错误先核对组数和格式，再测全负、全相同、空输入、最大长度、临界值。运行错误检查除零、下标和指针。超时检查循环有没有推进。调试时可打印 i 和 sum，提交前移除所有调试输出，最后按题目要求换行。</p></section><footer><span>程序设计　·　C++ 期末机考　 /　 复习初稿</span>40　/　40</footer></article><script>function fold(x){document.querySelectorAll('details').forEach(d=>d.open=x)}window.onbeforeprint=()=>fold(true);document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{const pre=b.nextElementSibling;try{await navigator.clipboard.writeText(pre.innerText);b.textContent='已复制'}catch{getSelection().selectAllChildren(pre);b.textContent='已选中，请复制'}})</script></body></html>
