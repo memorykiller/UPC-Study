@@ -1,6 +1,10 @@
 [返回首页](../README.md)
 
-# 绩点、综测与奖学金
+# 石大校园指南
+
+**[2026 级本科培养方案](本科培养方案/README.md)**　[软件工程节选 · 13 页](https://github.com/memorykiller/UPC-Study/raw/refs/heads/main/%E7%9F%B3%E5%A4%A7%E6%A0%A1%E5%9B%AD%E6%8C%87%E5%8D%97/%E6%9C%AC%E7%A7%91%E5%9F%B9%E5%85%BB%E6%96%B9%E6%A1%88/2026%E7%BA%A7%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B%E8%8A%82%E9%80%89.pdf) · [学院合订本 · 64 页](https://github.com/memorykiller/UPC-Study/raw/refs/heads/main/%E7%9F%B3%E5%A4%A7%E6%A0%A1%E5%9B%AD%E6%8C%87%E5%8D%97/%E6%9C%AC%E7%A7%91%E5%9F%B9%E5%85%BB%E6%96%B9%E6%A1%88/2026%E7%BA%A7%E6%9C%AC%E7%A7%91%E5%9F%B9%E5%85%BB%E6%96%B9%E6%A1%88.pdf)
+
+## 绩点、综测与奖学金
 
 先核对适用年级、学院和评选学年。以下是阅读校级文件的方法。**尚未核实软件 2026 级的院级加分表、名额和申报截止日期。**
 
