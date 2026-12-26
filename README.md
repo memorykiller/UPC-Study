@@ -10,9 +10,26 @@
 
 [分享资料](https://github.com/memorykiller/UPC-Study/issues/new?template=share.md) · [求资料或纠错](https://github.com/memorykiller/UPC-Study/issues/new?template=feedback.md) · [投稿指南](CONTRIBUTING.md) · [打包下载](https://github.com/memorykiller/UPC-Study/archive/refs/heads/main.zip)
 
+## 快速入口
+
+**[按剩余时间选复习任务](期末急救专区/README.md)**　·　[下载互动导航页](https://github.com/memorykiller/UPC-Study/raw/refs/heads/main/docs/index.html)　·　[绩点、综测与奖学金](石大校园指南/README.md)
+
+第一次来？不用注册就能浏览和下载。点课程名，再点文件或下载链接。若群聊内打不开，请复制链接到系统浏览器。互动导航页请先保存为 HTML，再用浏览器打开，可搜索课程、做 15 道自测、抽英语话题和试算绩点。
+
+| 专区 | 可以做什么 |
+| --- | --- |
+| [软件工程学习指南](软件工程学习指南/README.md) | 运行第一个 C++ 示例，排查常见报错 |
+| [学科竞赛](学科竞赛/README.md) | 试试 30 分钟算法挑战 |
+| [实用工具箱](实用工具箱/README.md) | 搜课件、存 PDF、检查投稿文件 |
+| [石大校园指南](石大校园指南/README.md) | 查学校原文和申请准备清单 |
+| [学习经验分享](学习经验分享/README.md) | 参考错题笔记，分享学习方法 |
+| [在线学习工具](在线学习工具/README.md) | 刷题、抽题和自测 |
+
 ## 资料分类
 
 ### [学校课程复习资料](学校课程复习资料/README.md)
+
+**[通用英语](学校课程复习资料/通用英语/README.md)**　[A 层次](学校课程复习资料/通用英语/A层次/README.md) · 口语、写作、问卷和 B2U2 阅读　｜　[B 层次](学校课程复习资料/通用英语/B层次/README.md) · 待补充
 
 **[军事理论 · 期末速背](学校课程复习资料/军事理论/README.md)**　684 道题，可离线自测、收藏和回看错题。[下载刷题包 ZIP](https://github.com/memorykiller/UPC-Study/raw/refs/heads/main/%E5%AD%A6%E6%A0%A1%E8%AF%BE%E7%A8%8B%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E5%86%9B%E4%BA%8B%E7%90%86%E8%AE%BA/military-review.zip) · [使用说明](学校课程复习资料/军事理论/README.md)
 
