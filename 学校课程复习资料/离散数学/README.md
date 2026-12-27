@@ -2,7 +2,7 @@
 
 # 离散数学
 
-**[二轮复习网页 · 第七章更新版](期末复习/README.md)**　下载后用浏览器打开。
+**[二轮复习网页 · 两版下载与用法](期末复习/README.md)**　下载后用浏览器打开。
 
 [教师课件](教师课件/README.md) · [习题答案](习题答案/README.md) · **[下载总复习 PPTX（97 页）](https://github.com/memorykiller/UPC-Study/raw/refs/heads/main/%E5%AD%A6%E6%A0%A1%E8%AF%BE%E7%A8%8B%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E7%A6%BB%E6%95%A3%E6%95%B0%E5%AD%A6/%E6%95%99%E5%B8%88%E8%AF%BE%E4%BB%B6/%E5%A4%8D%E4%B9%A0.pptx)**
 
