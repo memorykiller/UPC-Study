@@ -33,7 +33,7 @@
 
 **[C++ · 期末机考复习](学校课程复习资料/C++/期末复习/README.md)**　40 页初学者讲义、30 个可运行示例和 10 道模拟题。
 
-**[离散数学 · 按章查找](学校课程复习资料/离散数学/README.md)**　9 章课件、第 1–7 章习题答案和 [总复习 PPT](https://github.com/memorykiller/UPC-Study/raw/refs/heads/main/%E5%AD%A6%E6%A0%A1%E8%AF%BE%E7%A8%8B%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E7%A6%BB%E6%95%A3%E6%95%B0%E5%AD%A6/%E6%95%99%E5%B8%88%E8%AF%BE%E4%BB%B6/%E5%A4%8D%E4%B9%A0.pptx)。
+**[离散数学 · 按章查找](学校课程复习资料/离散数学/README.md)**　[二轮复习网页](学校课程复习资料/离散数学/期末复习/README.md) · 9 章课件、第 1–7 章习题答案和 [总复习 PPT](https://github.com/memorykiller/UPC-Study/raw/refs/heads/main/%E5%AD%A6%E6%A0%A1%E8%AF%BE%E7%A8%8B%E5%A4%8D%E4%B9%A0%E8%B5%84%E6%96%99/%E7%A6%BB%E6%95%A3%E6%95%B0%E5%AD%A6/%E6%95%99%E5%B8%88%E8%AF%BE%E4%BB%B6/%E5%A4%8D%E4%B9%A0.pptx)。
 
 **[计算机导论 · 期末复习](学校课程复习资料/计算机导论/README.md)**　四份课件、复习重点和 [27 道简答自测](学校课程复习资料/计算机导论/自测.md)。
 
