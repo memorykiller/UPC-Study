@@ -1,8 +1,18 @@
-const cache='upc-shell-448ca174ecb3'
-const shell=['./','index.html','data.js','app.js','reader.js','style.css','manifest.webmanifest','192.png','512.png','coast.svg']
-self.oninstall=e=>e.waitUntil(caches.open(cache).then(c=>c.addAll(shell)))
-self.onactivate=e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('upc-shell-')&&k!==cache).map(k=>caches.delete(k)))))
+const cache='upc-shell-pages-v1'
+const shell=['./','index.html','data.js','app.js','reader-fast.js','style.css','manifest.webmanifest','192.png','512.png','coast.svg']
+self.oninstall=e=>e.waitUntil((async()=>{
+ const c=await caches.open(cache)
+ await c.addAll(shell.map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'})))
+ await self.skipWaiting()
+})())
+self.onactivate=e=>e.waitUntil((async()=>{
+ for(const k of await caches.keys())if(k.startsWith('upc-shell-')&&k!==cache)await caches.delete(k)
+ await self.clients.claim()
+})())
 self.onfetch=e=>{
- if(shell.some(path=>new URL(path,self.registration.scope).href===e.request.url))
- e.respondWith(caches.open(cache).then(c=>c.match(e.request)).then(r=>r||fetch(e.request)))
+ const u=new URL(e.request.url)
+ if(e.request.method!=='GET')return
+ u.search=''
+ if(shell.some(path=>new URL(path,self.registration.scope).href===u.href))
+ e.respondWith(caches.open(cache).then(c=>c.match(u.href)).then(r=>r||fetch(e.request)))
 }
