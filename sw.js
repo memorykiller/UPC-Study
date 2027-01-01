@@ -1,4 +1,4 @@
-const cache='upc-shell-math21-v1'
+const cache='upc-shell-math21-v2'
 const shell=['./','index.html','data.js','app.js','reader-fast.js','style.css','manifest.webmanifest','192.png','512.png','coast.svg']
 self.oninstall=e=>e.waitUntil((async()=>{
  const c=await caches.open(cache)
