@@ -3,8 +3,8 @@ const $=s=>document.querySelector(s)
 const paths=['M3 10L12 3L21 10V21H15V14H9V21H3Z','M4 4H10V10H4ZM14 4H20V10H14ZM4 14H10V20H4ZM14 14H20V20H14Z','M6 3H18V21L12 17L6 21Z','M12 3A9 9 0 1 1 11.99 3M12 7V12L16 14','M17 17L22 22M10 2A8 8 0 1 1 9.99 2']
 const icon=i=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+paths[i]+'"/></svg>'
 $('#lens').innerHTML=icon(4)
-const cats=['离散数学','C++','计算机导论','军事理论','通用英语','编程工具','培养方案']
-const colors=['#e2f4ee;color:#087668','#e4edff;color:#365db0','#eeeaff;color:#6752a5','#fff0de;color:#ae6012','#ffe8df;color:#aa4a35','#dfedf5;color:#286387','#edf3dc;color:#48712d']
+const cats=['离散数学','C++','计算机导论','军事理论','通用英语','高等数学','培养方案','编程工具']
+const colors=['#e2f4ee;color:#087668','#e4edff;color:#365db0','#eeeaff;color:#6752a5','#fff0de;color:#ae6012','#ffe8df;color:#aa4a35','#dfedf5;color:#286387','#edf3dc;color:#48712d','#dfedf5;color:#286387']
 const tabs=['首页','全部资料','收藏','最近']
 const input=$('input'), esc=x=>x.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const load=k=>{try{return JSON.parse(localStorage.getItem('upc-'+k))||[]}catch{return []}}
@@ -16,7 +16,7 @@ function mark(i){let u=items[i].u;saved=saved.includes(u)?saved.filter(x=>x!==u)
 function visit(i){let u=items[i].u;recent=[u,...recent.filter(x=>x!==u)].slice(0,30);persist('recent',recent);setTimeout(render,150)}
 const byKeys=keys=>keys.map(u=>items.find(a=>a.u===u)).filter(Boolean)
 let group='',fmt=''
-const aliases=['离散 ls sx lssx lisanshuxue discrete','cpp cplusplus 程序设计','计导 jd jsjdl jisuanjidaolun','军理 jl jsll junshililun','英语 大英 ty yy tyy y tongyuyingyu english','vscode dev codeblocks 编程','培养 pyfa']
+const aliases=['离散 ls sx lssx lisanshuxue discrete','cpp cplusplus 程序设计','计导 jd jsjdl jisuanjidaolun','军理 jl jsll junshililun','英语 大英 ty yy tyy y tongyuyingyu english','高数 高数2-1 高数上 期末考试 历年真题 第一学期 gs gdsx gaoshu','培养 pyfa','vscode dev codeblocks 编程']
 const link=a=>a.u.split('/').map(encodeURIComponent).join('/')
 const size=a=>(a.s||'&lt;0.1')+' MB'
 const type=a=>({pptx:'PPT',docx:'Word',doc:'Word',mp4:'视频',html:'网页'})[a.e]||a.e.toUpperCase()
@@ -54,19 +54,20 @@ function render(){
  input.placeholder=filter?'在'+filter+'中搜索':'搜课程、章节或资料名'
  $('nav').innerHTML=tabs.map((v,i)=>`<button class="${p===i?'active':''}" onclick="go(${i})">${icon(i)+v}</button>`).join('')
  if(!p){
- h='<section><h2>按课程查找</h2><button onclick="go(1)">查看全部 ›</button></section><div class="grid">'+cats.slice(0,6).map((c,i)=>`<button onclick="go(1,cats[${i}])"><i style="background:${colors[i]}">${['∩','C⁺⁺','01','☆','Aa','⌘'][i]}</i><b>${c}<small>${items.filter(a=>a.c===c).length} 份资料</small></b></button>`).join('')+'</div>'
+ h='<section><h2>按课程查找</h2><button onclick="go(1)">查看全部 ›</button></section><div class="grid">'+cats.slice(0,6).map((c,i)=>`<button onclick="go(1,cats[${i}])"><i style="background:${colors[i]}">${['∩','C⁺⁺','01','☆','Aa','∫'][i]}</i><b>${c}<small>${items.filter(a=>a.c===c).length} 份资料</small></b></button>`).join('')+'</div>'
  if(byKeys(recent).length)h+='<section><h2>继续学习</h2><button onclick="go(3)">最近打开 ›</button></section>'+list(byKeys(recent).slice(0,1))
  h+='<section><h2>期末复习</h2><small>精选资料</small></section>'+list(['discrete-review-bookmarks.html','CPP-Review.pdf','military-review.html','27道简答题.docx','口语话题.docx'].map(t=>items.find(a=>a.u.endsWith(t))).filter(Boolean))
- h+='<section><h2>学院信息</h2></section><article class="links"><button onclick="go(1,cats[6])">培养方案 ›</button><a href="https://docs.qq.com/sheet/DYktueUFnY3dpcURC" target="_blank" rel="noopener">2027 核心竞赛 ↗</a></article>'
+ h+='<section><h2>学院与工具</h2></section><article class="links" style="flex-wrap:wrap"><button onclick="go(1,cats[7])">编程工具 ›</button><button onclick="go(1,cats[6])">培养方案 ›</button><a href="https://docs.qq.com/sheet/DYktueUFnY3dpcURC" target="_blank" rel="noopener">2027 核心竞赛 ↗</a></article>'
  }else{
  let data=p===2?byKeys(saved):p===3?byKeys(recent):items.filter(a=>!filter||a.c===filter)
  let controls=''
  if(p===1){
  if(filter){
  h='<button class="back" data-kind="course" data-value="">‹ 全部资料</button>'
- const order=['教师课件','习题答案','期末复习']
+ const order=['教师课件','习题答案','期末复习','期末试题','参考答案','含答案试卷']
  const groups=[...new Set(data.map(a=>a.g))].sort((a,b)=>order.indexOf(a)-order.indexOf(b))
- data.sort((a,b)=>groups.indexOf(a.g)-groups.indexOf(b.g))
+ if(filter!=='高等数学')data.sort((a,b)=>groups.indexOf(a.g)-groups.indexOf(b.g))
+ if(filter==='高等数学') controls+='<p>高数 2-1 · 第一学期期末真题。输入学年查卷，如 2023-2024。2016 年有两版，请按同名版本核对答案。</p>'
  if(groups.length>1)controls+=chips(groups,group,'group')
  data=data.filter(a=>!group||a.g===group)
  }else controls+=chips([...new Set(items.map(a=>a.c))],'','course')
@@ -81,6 +82,8 @@ function render(){
  document.querySelectorAll('.chips .active').forEach(el=>el.parentElement.scrollLeft=el.offsetLeft-el.parentElement.offsetLeft-65)
 }
 input.oninput=render
+if(location.hash==="#gaoshu"){page=1;filter="高等数学"}
+window.addEventListener("hashchange",()=>location.hash==="#gaoshu"?go(1,"高等数学"):go(0))
 render()
 if(location.protocol!=='file:'){
  document.head.insertAdjacentHTML('beforeend','<link rel="manifest" href="manifest.webmanifest">')
